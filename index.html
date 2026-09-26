@@ -1,517 +1,1142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyNidhi – Simplest Algorithmic Trading Platform</title>
-    <meta name="description"
-        content="MyNidhi is Simplest AI-powered algorithmic trading platform that helps traders automate, backtest, and execute strategies with precision." />
-    <meta name="keywords"
-        content="MyNidhi, algorithmic trading, AI trading, India trading platform, backtesting, fintech" />
-    <meta property="og:title" content="MyNidhi – Simplest Algorithmic Trading Platform" />
-    <meta property="og:description"
-        content="Automate. Backtest. Trade Smarter. Explore MyNidhi's AI-powered modules for data, strategy, backtests, and execution." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mynidhi.in" />
-    <meta property="og:image" content="https://mynidhi.in/assets/og-image.png" />
-    <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Algorithmic trading, made effortless. Build a trading plan in plain English and MyNIDHI places, protects and exits every order in your own broker account. Stocks, F&amp;O and MCX.">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="canonical" href="https://mynidhi.in/">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyNIDHI">
+<meta property="og:title" content="MyNIDHI · Algorithmic trading, made effortless">
+<meta property="og:description" content="Build a trading plan in plain English. MyNIDHI places, protects and exits every order in your own broker account. Stocks, F&amp;O and MCX.">
+<meta property="og:url" content="https://mynidhi.in/">
+<meta property="og:image" content="https://mynidhi.in/assets/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<title>MyNIDHI · Algorithmic trading, made effortless</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--surface:#ffffff;--ink:#0b1220;--muted:#566070;--faint:#8b94a3;
+  --line:#e3e6eb;--line-2:#d0d5dd;
+  --brand:#0d7a69;--brand-2:#0a5f52;--brand-soft:#e5f3f0;
+  --gut:#c2410c;--gut-soft:#fff0e6;--loss:#c0343f;--loss-soft:#fdecee;
+  --night:#0b1220;--night-2:#141c2b;--night-line:#243044;
+  --display:"Sora","Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Hanken Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(11,18,32,.04),0 12px 32px -12px rgba(11,18,32,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px}
+@media (max-width:560px){.wrap{padding-inline:18px}}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:#1c2638}
+.btn.brand{background:var(--brand);color:#fff}
+.btn.brand:hover{background:var(--brand-2)}
+.btn.sec{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn.sec:hover{border-color:var(--ink)}
+.btn.sm{padding:9px 16px;font-size:14.5px;border-radius:10px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* nav */
+.top{position:sticky;top:0;z-index:30;background:rgba(246,247,249,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;justify-self:start}
+.wm{font-family:"Sora",var(--sans);font-size:19px;line-height:1;letter-spacing:-.01em;display:inline-flex;align-items:baseline}
+.wm .my{font-weight:400;color:var(--muted)}
+.wm .nd{font-weight:700;letter-spacing:.07em;color:var(--ink);margin-left:1px}
+.links{display:flex;gap:2px;justify-self:center}
+.links a,.acts a.tx{font-size:14.5px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+.links a:hover,.acts a.tx:hover{color:var(--ink);background:rgba(11,18,32,.04)}
+.acts{display:flex;gap:6px;align-items:center;justify-self:end}
+@media (max-width:920px){.top .wrap{grid-template-columns:1fr auto}.links{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:64px;align-items:center;padding-block:72px 64px}
+@media (max-width:960px){.hero{grid-template-columns:1fr;gap:48px;padding-block:44px 48px}}
+.hero h1{font-size:clamp(40px,4.8vw,66px);line-height:1.04;margin-top:18px}
+.hero h1 span{color:var(--brand)}
+.hero .lede{font-size:19px;color:var(--muted);margin-top:22px;max-width:40ch}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .fine{margin-top:18px;font-size:13.5px;color:var(--faint)}
+.mock{position:relative;padding:0 0 76px 28px}
+@media (max-width:560px){.mock{padding:0 0 60px 0}}
+.app{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 4px rgba(11,18,32,.04),0 40px 80px -30px rgba(11,18,32,.25);overflow:hidden}
+.app-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.app-h b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.app-h .live{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--brand);font-weight:600}
+.app-h .live i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pls 2s infinite}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(13,122,105,.5)}70%{box-shadow:0 0 0 7px rgba(13,122,105,0)}100%{box-shadow:0 0 0 0 rgba(13,122,105,0)}}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .tag{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.rule .tag.st{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.rule p{font-size:14.5px;font-weight:500;line-height:1.35}
+.rule small{display:block;font-size:12.5px;color:var(--faint);font-weight:400;margin-top:2px}
+.rule .state{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.state.on{background:var(--brand-soft);color:var(--brand-2)}
+.state.wait{background:var(--bg);color:var(--muted)}
+.toast{position:absolute;left:0;bottom:0;width:min(330px,88%);background:var(--night);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 48px -16px rgba(11,18,32,.5);display:grid;grid-template-columns:32px 1fr;gap:12px;animation:rise .7s .4s both cubic-bezier(.2,.7,.2,1)}
+.toast .ic{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.toast b{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.toast b span{font-weight:400;color:#8b94a3;font-size:12px}
+.toast p{font-size:13.5px;color:#c9d0da;margin-top:2px;line-height:1.4}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.strip{border-block:1px solid var(--line);background:var(--surface)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+@media (max-width:820px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
+.strip div{padding:20px 20px 20px 0;display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.strip b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.strip svg{flex:none;margin-top:2px}
+
+/* sections */
+section.sec{padding-block:104px}
+@media (max-width:640px){section.sec{padding-block:68px}}
+.sh{max-width:720px;margin-bottom:48px}
+.sh h2{font-size:clamp(32px,4vw,50px);line-height:1.06;margin-top:12px}
+.sh p{font-size:18px;color:var(--muted);margin-top:14px;max-width:56ch}
+.sh.center{margin-inline:auto;text-align:center}
+.sh.center p{margin-inline:auto}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--brand);font-weight:500}
+.step h3{font-size:23px}
+.step p{color:var(--muted);font-size:15.5px}
+.step .vis{margin-top:auto;padding-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:500;margin:0 6px 6px 0}
+.chip b{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--brand);font-weight:500}
+.conn{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:500}
+.conn span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--brand-2);font-weight:600}
+.mini{background:var(--night);color:#e7ebf0;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.4}
+.mini b{display:block;font-size:12px;color:#8b94a3;font-weight:500;margin-bottom:3px}
+
+/* markets */
+.mkt{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+@media (max-width:980px){.mkt{grid-template-columns:1fr}}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.mc.lead{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mc .eyebrow{margin-bottom:10px}
+.mc.lead .eyebrow{color:#6fd3c1}
+.mc h3{font-size:26px}
+.mc .sub{font-size:15px;color:var(--muted);margin-top:6px}
+.mc.lead .sub{color:#aab3c0}
+.mc ul{list-style:none;margin:20px 0 0;padding:0}
+.mc li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:20px 1fr;gap:10px}
+.mc.lead li{border-top-color:#243044}
+.mc li svg{margin-top:3px}
+.mc li b{display:block;font-weight:600;font-size:15.5px}
+.mc li span{font-size:14.5px;color:var(--muted)}
+.mc.lead li span{color:#aab3c0}
+
+/* test (dark) */
+.night{background:var(--night);color:#e7ebf0}
+.night .sh h2{color:#fff}
+.night .sh p{color:#9aa4b2}
+.night .eyebrow{color:#6fd3c1}
+.test{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:960px){.test{grid-template-columns:1fr}}
+.t-card{background:var(--night-2);border:1px solid var(--night-line);border-radius:22px;padding:28px;min-height:440px;display:flex;flex-direction:column}
+@media (max-width:560px){.t-card{padding:20px;min-height:0}}
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#0b1220;border:1px solid var(--night-line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:#9aa4b2;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:#e7ebf0;color:var(--ink);font-weight:600}
+.t-step{font-family:var(--mono);font-size:12px;color:#8b94a3}
+.t-when{font-family:var(--mono);font-size:12.5px;color:#6fd3c1;margin-top:26px}
+.t-h{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#fff;margin-top:8px}
+.t-ctx{color:#9aa4b2;margin-top:8px;font-size:16px}
+.t-ctx b{color:#e7ebf0;font-weight:500}
+.spark{margin-top:20px;width:100%;height:150px;display:block}
+.t-ch{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin-top:22px}
+@media (max-width:560px){.t-ch{grid-template-columns:1fr}}
+.t-ch button{text-align:left;background:#0b1220;border:1px solid var(--night-line);border-radius:14px;padding:16px 18px;color:#fff;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
+.t-ch button:hover{border-color:#6fd3c1}
+.t-ch button small{display:block;font-weight:400;font-size:13.5px;color:#8b94a3;margin-top:3px}
+.t-ch button[disabled]{cursor:default}
+.t-ch button.dim{opacity:.35}
+.t-ch button.pick{border-color:#e7ebf0}
+.reveal{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:rise .45s both}
+@media (max-width:560px){.reveal{grid-template-columns:1fr}}
+.reveal div{border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.45}
+.reveal .y{background:rgba(194,65,12,.14);border:1px solid rgba(251,146,60,.3)}
+.reveal .p{background:rgba(13,122,105,.18);border:1px solid rgba(111,211,193,.3)}
+.reveal span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.reveal .y span{color:#fdba74}.reveal .p span{color:#6fd3c1}
+.t-foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.verdict{font-size:14.5px;color:#c9d0da}
+.verdict b{font-weight:600}
+.verdict .ok{color:#6fd3c1}.verdict .no{color:#fdba74}
+.btn.light{background:#e7ebf0;color:var(--ink)}
+.btn.light:hover{background:#fff}
+.score{background:var(--night-2);border:1px solid var(--night-line);border-radius:22px;padding:24px}
+.score h4{font-family:var(--display);font-size:17px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.score p{font-size:14px;color:#8b94a3;margin-top:4px}
+.slots{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.slots li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px dashed var(--night-line);font-size:14.5px;color:#8b94a3}
+.slots li i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--night-line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.slots li.k{border-style:solid;border-color:rgba(111,211,193,.35);background:rgba(13,122,105,.12);color:#e7ebf0}
+.slots li.k i{background:#6fd3c1;border-color:#6fd3c1;color:var(--night)}
+.slots li.b{border-style:solid;border-color:rgba(251,146,60,.3);background:rgba(194,65,12,.12);color:#e7ebf0}
+.slots li.b i{background:#fb923c;border-color:#fb923c;color:var(--night)}
+.slots li small{display:block;font-size:12.5px;color:#8b94a3}
+.vs-mn{margin-top:18px;padding-top:16px;border-top:1px solid var(--night-line);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#9aa4b2}
+.vs-mn b{font-family:var(--mono);color:#6fd3c1;font-weight:500}
+.t-note{margin-top:14px;font-size:12.5px;color:#6b7686}
+.end-h{font-family:var(--display);font-size:clamp(28px,3vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.1;color:#fff;margin-top:26px}
+.end-h em{font-style:normal;color:#fdba74}
+.end-h em.g{color:#6fd3c1}
+
+/* day */
+.dtabs{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:24px}
+.dtabs button{border:0;background:transparent;border-radius:9px;padding:8px 16px;font-size:14.5px;color:var(--muted);font-weight:500}
+.dtabs button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.dh,.dr{display:grid;grid-template-columns:84px minmax(0,.7fr) minmax(0,1.8fr);gap:0 24px;padding:0 24px}
+.dh{padding-block:14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.dr{padding-block:16px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .4s}
+.dr:last-child{border-bottom:0}
+.dr .t{font-family:var(--mono);font-size:14px;font-weight:500}
+.dr .you{color:var(--faint);font-size:15px}
+.dr .mn{display:flex;gap:12px;align-items:baseline}
+.dr .mn p{font-size:15.5px}
+.dr .tg{flex:none;min-width:82px;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.dr .tg.buy{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.dr .tg.sell{background:var(--gut-soft);color:var(--gut);border-color:transparent}
+.dr .tg.stop{background:var(--loss-soft);color:var(--loss);border-color:transparent}
+.dr.hl{background:#fbfcfd}
+@media (max-width:760px){
+  .dh{display:none}
+  .dr{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t you" "mn mn";gap:8px 10px;padding:16px 18px}
+  .dr .t{grid-area:t;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .dr .you{grid-area:you;font-size:13.5px}
+  .dr .you::before{content:"You: "}
+  .dr .mn{grid-area:mn;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+  .dr .mn p{font-size:15px}
+  .dr .tg{min-width:0}
+}
+
+/* builder */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:960px){.brief{grid-template-columns:1fr}}
+.plan{position:sticky;top:86px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px 22px;box-shadow:var(--shadow);min-width:0}
+@media (max-width:960px){.plan{position:relative;top:0}}
+.plan-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prog{display:flex;gap:4px}.prog i{width:14px;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--brand)}
+.sent{font-size:clamp(18px,1.8vw,22px);line-height:1.6;letter-spacing:-.01em}
+.sl{font-weight:600;padding:.05em .35em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sl.e{color:var(--faint);font-weight:400;border-bottom:1.5px dashed var(--line-2);border-radius:0;padding-inline:.1em}
+.sl.f{background:var(--brand-soft);color:var(--brand-2)}
+.rules{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.rules ol{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rules li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45;color:var(--muted);animation:rise .35s both}
+.rules li b{justify-self:start;align-self:start;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;padding:4px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.rules li b.buy{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.rules li b.sell{background:var(--gut-soft);color:var(--gut);border-color:transparent}
+.rules li b.stop{background:var(--loss-soft);color:var(--loss);border-color:transparent}
+.plan-f{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.thread{display:flex;flex-direction:column;gap:10px;min-width:0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.q h3{font-size:20px;margin-top:6px;letter-spacing:-.02em}
+.q .qwhy{color:var(--muted);font-size:14.5px;margin-top:4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:16px}
+.opt{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:2px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--brand);background:#fff}
+.opt b{font-weight:600;font-size:15px}.opt small{font-size:13px;color:var(--muted)}
+.q.done{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:transparent}
+.q.done small{color:var(--muted);font-size:14px;margin-right:8px}
+.q.done b{font-weight:600}
+.link{background:none;border:0;color:var(--brand);font-size:14px;font-weight:500;padding:4px}
+.ready{border:1.5px dashed var(--brand);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--brand-soft)}
+.ready h3{font-size:21px}
+.ready p{color:var(--muted);font-size:15px}
+
+/* safety + faq */
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.safe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.safe{grid-template-columns:1fr}}
+.sf{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.sf .ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center}
+.sf h3{font-family:var(--sans);font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.sf p{font-size:14.5px;color:var(--muted);margin-top:3px}
+.faq{max-width:840px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:26px;line-height:1;color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:22px;max-width:64ch;font-size:16px}
+
+/* final */
+.final{background:var(--ink);color:#fff;border-radius:28px;padding:72px 56px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;position:relative;overflow:hidden}
+@media (max-width:900px){.final{grid-template-columns:1fr;padding:48px 28px}}
+.final::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(13,122,105,.55),transparent 65%)}
+.final h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;position:relative;z-index:1}
+.final h2 span{color:#6fd3c1}
+.final .side{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;color:#aab3c0}
+.final .side a.tx{color:#fff}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:4px}
+@media (max-width:560px){.wl{grid-template-columns:1fr}}
+.wl label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wl input{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.06);border:1px solid #2b3648;border-radius:12px;padding:13px 14px;min-width:0}
+.wl input::placeholder{color:#7d8797}
+.wl input:focus{outline:2px solid #6fd3c1;outline-offset:1px;border-color:transparent}
+.wl button{grid-column:1/-1;justify-self:start}
+.wl button[disabled]{opacity:.6;cursor:wait}
+.wl-msg{grid-column:1/-1;font-size:14px;min-height:1.2em;color:#6fd3c1}
+.wl-msg.err{color:#fca5a5}
+.wl-fine{grid-column:1/-1;font-size:13px;color:#7d8797}
+footer{padding-block:40px 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--faint)}
+footer p{max-width:82ch}
+</style>
 </head>
-
 <body>
-    <!-- Primary navigation -->
-    <header class="site-header" id="top">
-        <div class="header-container">
-            <a href="#home" class="brand" aria-label="Go to home">
-                <div class="logo-mark">
-                    <img src="assets/JustLogo.png" alt="MyNidhi logo" class="logo-icon" />
-                </div>
-                <span class="brand-name">MyNidhi</span>
-            </a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#features">Features</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
-    </header>
 
-    <main>
-        <!-- Background Glow Orbs -->
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-        <div class="glow-orb orb-3"></div>
 
-        <!-- Hero section with CTA -->
-        <section id="home" class="hero" aria-labelledby="hero-title">
-            <div class="hero-glow"></div>
-            <div class="hero-content centered">
-                <div class="badge-pill">
-                    <span class="badge-dot"></span>
-                    <span class="badge-text">v1.0 Launching Soon</span>
-                </div>
-                <h1 id="hero-title">
-                    The <span class="text-gradient">Future</span> of <br />
-                    Algorithmic Trading
-                </h1>
-                <p class="lead">
-                    Institutional-grade infrastructure for every trader.
-                    <span class="highlight">Zero latency.</span>
-                    <span class="highlight">Zero code.</span>
-                    <span class="highlight">Zero limits.</span>
-                </p>
-                <div class="cta-group centered">
-                    <a class="primary-btn glow-effect" href="#contact">
-                        <span class="btn-content">
-                            <span class="btn-text">Get Early Access</span>
-                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" />
-                            </svg>
-                        </span>
-                    </a>
-                    <a class="ghost-btn" href="#features">Explore Features</a>
-                </div>
-            </div>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="MyNIDHI home">
+    <img src="assets/logo-128.png" width="32" height="32" alt="" style="display:block">
+    <span class="wm"><span class="my">My</span><span class="nd">NIDHI</span></span>
+  </a>
+  <nav class="links"><a href="#how">How it works</a><a href="#markets">Markets</a><a href="#test">Take the test</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></nav>
+  <div class="acts"><a class="btn pri sm" href="#join">Get early access</a></div>
+</div></header>
 
-            <!-- Hero Dashboard Preview (Abstract) -->
-            <!-- Hero Pipeline Visual (Loading Effect) -->
-            <div class="hero-preview">
-                <div class="preview-card glass-panel">
-                    <div class="card-header">
-                        <div class="window-controls">
-                            <div class="dot red"></div>
-                            <div class="dot yellow"></div>
-                            <div class="dot green"></div>
-                        </div>
-                        <div class="header-title">
-                            <span class="status-dot blink"></span>
-                            mynidhi_core_v1.0 // system_monitor
-                        </div>
-                        <div class="header-actions">
-                            <span class="badge-pill small">LIVE</span>
-                        </div>
-                    </div>
-                    <div class="card-body pipeline-body">
-                        <div class="grid-overlay"></div>
-                        <div class="pipeline-container">
-                            <!-- Stage 1: Data Ingestion -->
-                            <div class="pipeline-stage">
-                                <div class="stage-card glow-border">
-                                    <div class="stage-header">
-                                        <span class="stage-id">01</span>
-                                        <div class="stage-icon">
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="2">
-                                                <path
-                                                    d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5m18 0v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5m18 0h-3m-12 0H3m6 0h6" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="stage-content">
-                                        <span class="stage-name">Data Feed</span>
-                                        <div class="metric-row">
-                                            <span class="metric-label">NSE/BSE</span>
-                                            <span class="metric-value text-teal">Connected</span>
-                                        </div>
-                                        <div class="metric-row">
-                                            <span class="metric-label">Latency</span>
-                                            <span class="metric-value">12ms</span>
-                                        </div>
-                                    </div>
-                                    <div class="stage-loader active">
-                                        <div class="loader-bar"></div>
-                                    </div>
-                                </div>
-                            </div>
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Stocks · F&amp;O · MCX · No coding</span>
+      <h1>Algorithmic trading,<br><span>made effortless.</span></h1>
+      <p class="lede">Pick your signals, stops and limits in plain English. MyNIDHI turns them into an algorithm that <b>places, protects and exits every order</b> in your own broker account, even when you're not watching.</p>
+      <div class="cta"><a class="btn pri" href="#build">Build my trading plan</a><a class="btn sec" href="#join">Get early access</a></div>
+      <p class="fine">Paper trade first. Your money never leaves your broker.</p>
+    </div>
+    <div class="mock">
+      <div class="app" aria-label="Example of a trading plan running in MyNIDHI">
+        <div class="app-h"><b>My trading plan</b><span class="live"><i></i>Running · <span class="mono" data-clk>10:38:12</span></span></div>
+        <div class="rule"><span class="tag st">STOCKS</span><p>Sell any stock that falls 5% below its high<small>Pharma stock · <span class="mono" data-dist>1.4</span>% from its stop</small></p><span class="state on">Watching</span></div>
+        <div class="rule"><span class="tag st">STOCKS</span><p>Buy watchlist stocks above their 200-day average<small>Max 15% of portfolio per stock</small></p><span class="state on">1 match</span></div>
+        <div class="rule"><span class="tag">F&amp;O</span><p>Buy NIFTY CE when 9 EMA crosses 21 EMA, RSI above 50<small>5-min candles · stop −20%, target +60%</small></p><span class="state wait">No signal</span></div>
+        <div class="rule"><span class="tag">F&amp;O</span><p>Stop trading for the day after a ₹10,000 loss<small>Daily loss cap · 0% used today</small></p><span class="state on">Armed</span></div>
+      </div>
+      <div class="toast" role="status">
+        <span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>MyNIDHI <span>10:40</span></b><p>Sold your pharma stock at ₹1,862. It hit your 5% stop, as planned.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-                            <!-- Connector -->
-                            <div class="pipeline-connector">
-                                <div class="connector-line"></div>
-                                <div class="connector-dot"></div>
-                            </div>
+<div class="strip"><div class="wrap">
+  <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="2" fill="none" stroke="#0d7a69" stroke-width="1.8"/><path d="M6.5 8 V6 a3.5 3.5 0 0 1 7 0 V8" fill="none" stroke="#0d7a69" stroke-width="1.8"/></svg><span><b>Your money stays put</b>Funds and shares stay in your broker account.</span></div>
+  <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5 H16 M4 10 H16 M4 15 H11" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>White-box by design</b>Every rule in plain English. No black box.</span></div>
+  <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#0d7a69" stroke-width="1.8"/><path d="M7.5 7.5 L12.5 12.5 M12.5 7.5 L7.5 12.5" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Stop in one tap</b>Pause everything from any alert.</span></div>
+  <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 V4 H13 L16 7 V16 Z" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 11 L9 13 L13 9" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Paper trade first</b>Test your trading plan without real money.</span></div>
+</div></div>
 
-                            <!-- Stage 2: Strategy Engine -->
-                            <div class="pipeline-stage">
-                                <div class="stage-card glow-border">
-                                    <div class="stage-header">
-                                        <span class="stage-id">02</span>
-                                        <div class="stage-icon">
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="2">
-                                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="stage-content">
-                                        <span class="stage-name">Strategy Core</span>
-                                        <div class="metric-row">
-                                            <span class="metric-label">Status</span>
-                                            <span class="metric-value text-primary">Running</span>
-                                        </div>
-                                        <div class="metric-row">
-                                            <span class="metric-label">Signals</span>
-                                            <span class="metric-value">24/sec</span>
-                                        </div>
-                                    </div>
-                                    <div class="stage-loader active delay-1">
-                                        <div class="loader-bar"></div>
-                                    </div>
-                                </div>
-                            </div>
+<section class="sec" id="how"><div class="wrap">
+  <div class="sh"><span class="eyebrow">How it works</span><h2>Set up in minutes. Then it runs on its own.</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Build your trading plan</h3><p>Answer a few questions: what you trade, your entry signal, your stop and your limits. No code, no formulas.</p>
+      <div class="vis"><span class="chip"><b>SELL</b>5% below the high</span><span class="chip"><b>BUY</b>Above 200-day avg</span><span class="chip"><b>MAX</b>15% per stock</span></div></div>
+    <div class="step"><span class="n">02</span><h3>Connect your broker</h3><p>Link your Zerodha account in a minute. MyNIDHI places orders there. It never holds your money.</p>
+      <div class="vis"><div class="conn">Zerodha Kite<span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#0d7a69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Connected</span></div></div></div>
+    <div class="step"><span class="n">03</span><h3>Let it run</h3><p>MyNIDHI watches every tick, places each order with its stop, exits on your terms and sends you one note a day.</p>
+      <div class="vis"><div class="mini"><b>MyNIDHI · 15:35</b>Trading plan followed today. 1 stop, 1 buy, 3 stops raised.</div></div></div>
+  </div>
+</div></section>
 
-                            <!-- Connector -->
-                            <div class="pipeline-connector">
-                                <div class="connector-line"></div>
-                                <div class="connector-dot delay-1"></div>
-                            </div>
+<section class="sec" id="markets" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="eyebrow">What it trades</span><h2>Stocks you hold for years. Options you trade in minutes.</h2><p>One platform, three markets, and the right guardrails for each: stops that rise with your stocks, and a hard daily cap for F&amp;O and MCX.</p></div>
+  <div class="mkt">
+    <article class="mc lead">
+      <span class="eyebrow">Stocks · NSE, BSE</span><h3>Protect what you own</h3><p class="sub">For the portfolio you hold for months or years.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#6fd3c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>A stop that rises with each stock</b><span>Set 5% under its highest close. It moves up, never down.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#6fd3c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>No stock over 15%</b><span>Winners are trimmed before one stock owns your portfolio.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#6fd3c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Buys only from your watchlist</b><span>On your signal: 200-day average, 52-week high or RSI dip.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#6fd3c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Monthly rebalance</b><span>Back to your weights on the last trading day.</span></div></li>
+      </ul>
+    </article>
+    <article class="mc">
+      <span class="eyebrow">F&amp;O · NIFTY, BANK NIFTY, SENSEX</span><h3>Options without the stare</h3><p class="sub">Buy, sell or hedge on your signal.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Your signal, your side</b><span>EMA, MACD, Bollinger, Supertrend, RSI or VWAP. CE, PE or both.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Stop placed with every entry</b><span>Size is worked back from your risk.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Daily loss cap</b><span>Hit it and trading stops till tomorrow. Out by 15:15.</span></div></li>
+      </ul>
+    </article>
+    <article class="mc">
+      <span class="eyebrow">Commodities · MCX</span><h3>Evenings, handled</h3><p class="sub">Crude, natural gas and gold minis.</p>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Runs till 23:30</b><span>The evening session trades while you're off the clock.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Daily loss cap</b><span>The same hard stop as F&amp;O.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 L7 13 L15 5" fill="none" stroke="#0d7a69" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Mini contracts</b><span>Sized for retail capital.</span></div></li>
+      </ul>
+    </article>
+  </div>
+</div></section>
 
-                            <!-- Stage 3: Execution -->
-                            <div class="pipeline-stage">
-                                <div class="stage-card glow-border">
-                                    <div class="stage-header">
-                                        <span class="stage-id">03</span>
-                                        <div class="stage-icon">
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="2">
-                                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="stage-content">
-                                        <span class="stage-name">Execution</span>
-                                        <div class="metric-row">
-                                            <span class="metric-label">Orders</span>
-                                            <span class="metric-value text-accent">Active</span>
-                                        </div>
-                                        <div class="metric-row">
-                                            <span class="metric-label">Fill Rate</span>
-                                            <span class="metric-value">99.8%</span>
-                                        </div>
-                                    </div>
-                                    <div class="stage-loader active delay-2">
-                                        <div class="loader-bar"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+<section class="sec night" id="test"><div class="wrap">
+  <div class="sh"><span class="eyebrow">A 60-second test</span><h2>Would you follow your own trading plan?</h2><p>SEBI found 91% of individual F&amp;O traders lost money in FY25. Most had a plan. Here are five moments where plans break. Pick what you'd actually do.</p></div>
+  <div class="test">
+    <div class="t-card" data-card aria-live="polite"></div>
+    <aside class="score">
+      <h4>Your scorecard</h4><p data-sp>Your rules: 5% stop, watchlist only, hold through noise.</p>
+      <ul class="slots" data-slots></ul>
+      <div class="vs-mn"><span>MyNIDHI would follow</span><b>5 of 5</b></div>
+      <p class="t-note">Illustrative situations with simulated prices. This shows rule-following, not returns.</p>
+    </aside>
+  </div>
+</div></section>
 
-                        <div class="terminal-footer">
-                            <div class="terminal-line">
-                                <span class="prompt">></span> <span class="cmd">init_sequence_complete</span>
-                            </div>
-                            <div class="terminal-line">
-                                <span class="prompt">></span> <span class="cmd">monitoring_active_trades...</span> <span
-                                    class="cursor">_</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section class="sec" id="day"><div class="wrap">
+  <div class="sh"><span class="eyebrow">A day with MyNIDHI</span><h2>09:15 to 15:30, handled.</h2><p>A normal day once your trading plan is live: what you're doing, and what MyNIDHI does at the same moment.</p></div>
+  <div class="dtabs" role="group" aria-label="Choose a market"><button data-dt="eq" aria-pressed="true">Stocks</button><button data-dt="fno" aria-pressed="false">F&amp;O</button></div>
+  <div class="day" data-day></div>
+</div></section>
 
-        <!-- About Section (Tabs) -->
-        <section id="about" class="about" aria-label="About MyNidhi">
-            <div class="section-header centered">
-                <p class="eyebrow">Who We Are</p>
-                <h2>Built by Traders, for Traders.</h2>
-            </div>
+<section class="sec" id="build" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="eyebrow">Two minutes, no code</span><h2>Build your trading plan.</h2><p>Answer a few questions and watch your algorithm take shape, one plain-English rule at a time.</p></div>
+  <div class="brief" id="plan">
+    <aside class="plan"><div class="plan-h"><span class="lbl">Your trading plan</span><span class="prog" data-prog></span></div><p class="sent" data-sent></p><div class="rules" data-rules hidden><span class="lbl">Your trading plan, in plain English</span><ol data-rl></ol></div><div class="plan-f"><span data-pn></span><a class="btn brand sm" href="#join" data-go aria-disabled="true" style="pointer-events:none;opacity:.4">Get early access</a></div></aside>
+    <div class="thread" data-thread></div>
+  </div>
+</div></section>
 
-            <div class="about-tabs-container">
-                <!-- Tab Buttons -->
-                <div class="tab-buttons" role="tablist">
-                    <button class="tab-btn active" data-tab="mission" role="tab" aria-selected="true">Our
-                        Mission</button>
-                    <button class="tab-btn" data-tab="tech" role="tab" aria-selected="false">The Technology</button>
-                    <button class="tab-btn" data-tab="security" role="tab" aria-selected="false">Security First</button>
-                </div>
+<section class="sec" id="safety" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="eyebrow">Safety</span><h2>Guardrails you can't talk your way out of.</h2></div>
+  <div class="safe">
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="2" fill="none" stroke="#0d7a69" stroke-width="1.8"/><path d="M6.5 8 V6 a3.5 3.5 0 0 1 7 0 V8" fill="none" stroke="#0d7a69" stroke-width="1.8"/></svg></span><div><h3>Your money stays with your broker</h3><p>MyNIDHI places orders. It never holds your funds or shares.</p></div></div>
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#0d7a69" stroke-width="1.8"/><rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="#0d7a69"/></svg></span><div><h3>One-tap stop</h3><p>Cancel orders and exit positions from any alert.</p></div></div>
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10 a6 6 0 0 1 10.5-4 M16 10 a6 6 0 0 1-10.5 4" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/><path d="M14.5 3 V6 H11.5 M5.5 17 V14 H8.5" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>Checked against your broker</h3><p>Positions are reconciled all day. Your broker's record wins.</p></div></div>
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4 H15 V16 H5 Z" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8 H12 M8 11 H12" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>No double orders</h3><p>Every order is tagged. A retry checks before it sends.</p></div></div>
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5 H16 M4 10 H16 M4 15 H11" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h3>White-box trading plans</h3><p>Every rule is written out. Nothing runs that you can't read.</p></div></div>
+    <div class="sf"><span class="ico"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 L16 6 V10 C16 13.5 13.5 16 10 17 C6.5 16 4 13.5 4 10 V6 Z" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><h3>Limits that can't be skipped</h3><p>Stops, position caps and the F&amp;O daily cap apply every time.</p></div></div>
+  </div>
+</div></section>
 
-                <!-- Tab Content -->
-                <div class="tab-content-wrapper glass-panel">
-                    <div class="tab-pane active" id="mission" role="tabpanel">
-                        <div class="tab-inner">
-                            <div class="tab-icon">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <circle cx="12" cy="12" r="10" />
-                                    <path d="M12 16v-4M12 8h.01" />
-                                </svg>
-                            </div>
-                            <div class="tab-text">
-                                <h3>Democratizing Algo Trading</h3>
-                                <p>To remove the technological barriers in algorithmic trading. We believe every trader
-                                    deserves access to low-latency, high-reliability tools without needing a PhD in
-                                    computer science.</p>
-                            </div>
-                        </div>
-                    </div>
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sh center"><span class="eyebrow">FAQ</span><h2>Fair questions.</h2></div>
+  <div class="faq">
+    <details><summary>What exactly does MyNIDHI do?</summary><p>It turns your trading plan into automatic orders. You decide when to buy, when to sell and your limits. MyNIDHI watches the market and places, protects and exits orders in your broker account when those conditions are met.</p></details>
+    <details><summary>Do I need to know coding?</summary><p>No. You answer questions in plain English and MyNIDHI builds the algorithm. You can read every rule it will follow before it goes live.</p></details>
+    <details><summary>Will it make me money?</summary><p>No one can promise that, and we don't. MyNIDHI makes sure your trading plan is followed every time, including the stops you'd rather skip.</p></details>
+    <details><summary>Why don't you show returns?</summary><p>Exchange rules don't allow algo platforms to advertise past or expected returns. We show you your trading plan and your risk instead, which is what you control.</p></details>
+    <details><summary>Is there a daily loss cap for stocks?</summary><p>No. Stocks use a stop on each holding and a 15% limit per stock. The daily cap is for F&amp;O and MCX, where trades open and close the same day.</p></details>
+    <details><summary>Do you hold my money?</summary><p>No. Your funds and shares stay in your broker account. MyNIDHI only places orders there.</p></details>
+    <details><summary>Which brokers work?</summary><p>Zerodha at launch. More brokers will follow.</p></details>
+    <details><summary>Is this allowed?</summary><p>Retail algo trading is permitted through your broker under SEBI's framework. MyNIDHI's rules are white-box: you can read every one.</p></details>
+    <details><summary>Can I try it without real money?</summary><p>Yes. Run your trading plan on paper first and go live when you're ready.</p></details>
+  </div>
+</div></section>
 
-                    <div class="tab-pane" id="tech" role="tabpanel">
-                        <div class="tab-inner">
-                            <div class="tab-icon">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
-                                </svg>
-                            </div>
-                            <div class="tab-text">
-                                <h3>High-Performance Core</h3>
-                                <p>Built on a high-performance Go backend with a React-based frontend, MyNidhi processes
-                                    thousands of ticks per second with sub-millisecond latency.</p>
-                            </div>
-                        </div>
-                    </div>
+<div class="wrap" id="join">
+  <div class="final">
+    <h2>Discipline,<br><span>on autopilot.</span></h2>
+    <div class="side"><p>We're launching soon. Join the waitlist for early access and paper trading on day one.</p>
+      <form class="wl" id="waitlistForm" autocomplete="on" novalidate>
+        <label for="wl-name">Name</label><input id="wl-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+        <label for="wl-email">Email</label><input id="wl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn brand" type="submit" id="wl-btn">Join the waitlist</button>
+        <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
+        <p class="wl-fine">No spam. We'll email you once, when it's ready.</p>
+      </form></div>
+  </div>
+  <footer><p>Trading in securities, derivatives and commodities involves risk of loss. MyNIDHI does not guarantee or project returns. Examples on this page use simulated prices and show rule-following only.</p><span class="wm" style="font-size:15px"><span class="my">My</span><span class="nd">NIDHI</span></span></footer>
+</div>
+</main>
 
-                    <div class="tab-pane" id="security" role="tabpanel">
-                        <div class="tab-inner">
-                            <div class="tab-icon">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                                </svg>
-                            </div>
-                            <div class="tab-text">
-                                <h3>Your Data, Your Rules</h3>
-                                <p>Your strategies are your intellectual property. We use end-to-end encryption and
-                                    never store your strategy logic in plain text. Your data is yours alone.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<script>
+/* ================= MyNIDHI shared engine ================= */
+const Core = (function(){
+const INR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const LAKH = n => "₹" + (n/100000).toFixed(n>=1e7?0:1) + "L";
+const sgn = n => (n<0?"−":n>0?"+":"") + INR(Math.abs(n));
+const pct = n => (n<0?"−":"") + Math.abs(n*100).toFixed(1) + "%";
+const clk = m => { m = ((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+function rng(seed){ return ()=>{ seed = (seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
 
-        <!-- Features section (Bento Grid) -->
-        <section id="features" class="features" aria-label="Platform modules">
-            <div class="section-header centered">
-                <p class="eyebrow">The Powerhouse</p>
-                <h2>Everything You Need to Win</h2>
-                <p>A complete ecosystem designed for high-performance trading.</p>
-            </div>
+const CAPITAL = [{v:100000,b:"₹1,00,000",s:"1 lakh"},{v:250000,b:"₹2,50,000",s:"2.5 lakh"},{v:500000,b:"₹5,00,000",s:"5 lakh"},{v:1000000,b:"₹10,00,000",s:"10 lakh"}];
+const CAP = [{v:.01,b:"1%",s:"dyn"},{v:.02,b:"2%",s:"dyn"},{v:.03,b:"3%",s:"dyn"}];
+const Q0 = {key:"market", q:"What do you usually trade?", short:"Market", opts:[
+  {v:"eq",b:"Stocks",s:"Delivery & swing"},
+  {v:"fno",b:"F&O",s:"Index options"},
+  {v:"com",b:"Commodities",s:"MCX futures"}]};
+const SIGNALS = [{v:"ema",b:"Moving average cross",s:"9 / 21 EMA"},{v:"macd",b:"MACD cross",s:"12, 26, 9"},{v:"bb",b:"Bollinger breakout",s:"20, 2"},{v:"st",b:"Supertrend flip",s:"10, 3"},{v:"rsi",b:"RSI breakout",s:"Above 60 / below 40"},{v:"vwap",b:"VWAP cross",s:"Intraday"},{v:"ha",b:"Heikin-Ashi reversal",s:"3 candles, then break"}];
+const TFS = [{v:1,b:"1 min"},{v:3,b:"3 min"},{v:5,b:"5 min",s:"Most used"},{v:15,b:"15 min"}];
+const QS = {
+  eq:[
+    {key:"hold", short:"Holding", q:"How long do you hold a stock?", opts:[{v:"long",b:"Months to years",s:"Investor"},{v:"swing",b:"A few weeks",s:"Swing"},{v:"short",b:"A few days",s:"Short-term"}]},
+    {key:"size", short:"Portfolio", q:"Portfolio size, roughly?", opts:[{v:200000,b:"₹2,00,000"},{v:500000,b:"₹5,00,000"},{v:1000000,b:"₹10,00,000"},{v:2500000,b:"₹25,00,000"}]},
+    {key:"count", short:"Stocks", q:"How many stocks do you hold?", opts:[{v:4,b:"1 to 5",s:"Concentrated"},{v:10,b:"6 to 15",s:"Balanced"},{v:22,b:"16 or more",s:"Spread out"}]},
+    {key:"sl", short:"Stop-loss", q:"Stop-loss on each stock?", why:"Measured from its highest close, so it rises with the stock.", opts:[{v:3,b:"3%",s:"Tight"},{v:5,b:"5%",s:"Most used"},{v:8,b:"8%"},{v:12,b:"12%",s:"Long-term"}]},
+    {key:"entry", short:"Buy signal", q:"When should it buy something new?", why:"Only from your watchlist.", opts:[{v:"dma",b:"Above 200-day average",s:"Trend is up"},{v:"hi",b:"52-week high breakout",s:"Momentum"},{v:"dip",b:"RSI dip below 30",s:"Buy the fear"},{v:"none",b:"Never",s:"Just protect what I own"}]},
+    {key:"habit", short:"Habit", q:"A stock falls 15%. What do you usually do?", why:"Be honest. It's the habit MyNIDHI replaces.", opts:[{v:"hold",b:"Hold and wait"},{v:"avg",b:"Buy more"},{v:"sell",b:"Sell it"},{v:"miss",b:"Notice late"}]},
+    {key:"rule", short:"Rule", q:"What should MyNIDHI do?", opts:[{v:"both",b:"Guard and rebalance",s:"Recommended"},{v:"guard",b:"Guard the downside",s:"Trailing stops"},{v:"rebal",b:"Keep it balanced",s:"Monthly rebalance"}]}
+  ],
+  fno:[
+    {key:"index", short:"Index", q:"Which index?", opts:[{v:"NIFTY",b:"NIFTY 50",s:"Weekly · Tue"},{v:"BANKNIFTY",b:"BANK NIFTY",s:"Monthly"},{v:"SENSEX",b:"SENSEX",s:"Weekly · Thu"}]},
+    {key:"approach", short:"Approach", q:"How do you trade options?", opts:[{v:"buy",b:"Buy options",s:"Limited risk, needs a move"},{v:"sell",b:"Sell options",s:"Collect premium, higher margin"},{v:"hedge",b:"Hedged spreads",s:"Buy one, sell one"}]},
+    {key:"side", short:"Side", q:"Calls, puts or both?", opts:[{v:"both",b:"CE or PE",s:"Whichever the signal says"},{v:"ce",b:"CE only",s:"Bullish trades"},{v:"pe",b:"PE only",s:"Bearish trades"}]},
+    {key:"signal", short:"Signal", q:"What tells you to enter?", opts:SIGNALS},
+    {key:"confirm", short:"Filter", q:"Confirm it with?", why:"A second check cuts false signals.", opts:[{v:"none",b:"Nothing",s:"Signal alone"},{v:"rsi",b:"RSI side of 50"},{v:"vwap",b:"VWAP side"},{v:"adx",b:"ADX above 20",s:"Only in trends"},{v:"vol",b:"Volume spike",s:"Above 20-bar average"}]},
+    {key:"tf", short:"Candles", q:"Which candle timeframe?", opts:TFS},
+    {key:"capital", short:"Capital", q:"Capital to deploy?", opts:CAPITAL},
+    {key:"cap", short:"Daily cap", q:"Max loss in a day?", why:"Hit it and MyNIDHI stops for the day.", opts:CAP},
+    {key:"exit", short:"Exit", q:"When should it exit?", opts:[{v:"std",b:"+60% / −20%",s:"Trail after +30%"},{v:"tight",b:"+30% / −15%",s:"Quick"},{v:"opp",b:"Opposite signal",s:"With a −20% stop"},{v:"run",b:"Trail it",s:"−20%, then trail"}]}
+  ],
+  com:[
+    {key:"inst", short:"Commodity", q:"Which commodity?", opts:[{v:"CRUDE",b:"Crude oil",s:"CRUDEOILM · 10 bbl"},{v:"NATGAS",b:"Natural gas",s:"NATGASMINI · 250 mmBtu"},{v:"GOLD",b:"Gold",s:"GOLDM · 100 g"}]},
+    {key:"session", short:"Session", q:"When should it trade?", why:"MCX runs till 23:30.", opts:[{v:"eve",b:"Evening",s:"17:00 – 23:30"},{v:"day",b:"Day",s:"09:00 – 17:00"},{v:"full",b:"All day",s:"09:00 – 23:30"}]},
+    {key:"signal", short:"Signal", q:"What tells you to enter?", opts:SIGNALS},
+    {key:"tf", short:"Candles", q:"Which candle timeframe?", opts:TFS},
+    {key:"capital", short:"Capital", q:"Capital to deploy?", opts:CAPITAL},
+    {key:"cap", short:"Daily cap", q:"Max loss in a day?", why:"Hit it and MyNIDHI stops for the day.", opts:CAP},
+    {key:"cexit", short:"Exit", q:"When should it exit?", opts:[{v:"std",b:"2× my risk",s:"Fixed target"},{v:"tight",b:"1.5× my risk",s:"Quicker"},{v:"opp",b:"Opposite signal",s:"With a stop"},{v:"run",b:"Trail it",s:"No fixed target"}]}
+  ]
+};
+const TRAIL = {long:12, swing:8, short:5};
+const L = {
+  market:{eq:"Stocks",fno:"F&O",com:"Commodities"},
+  hold:{long:"months to years",swing:"a few weeks",short:"a few days"},
+  count:{4:"1–5",10:"6–15",22:"16+"},
+  entry:{dma:"price above its 200-day average",hi:"a 52-week-high breakout",dip:"an RSI dip below 30",none:"nothing: no new buys"},
+  habit:{hold:"hold and wait",avg:"buy more",sell:"sell it",miss:"notice late"},
+  approach:{buy:"buying options",sell:"selling options",hedge:"hedged spreads"},
+  side:{both:"CE or PE by signal",ce:"CE only",pe:"PE only"},
+  signal:{ema:"a 9/21 EMA cross",macd:"a MACD cross",bb:"a Bollinger Band breakout",st:"a Supertrend flip",rsi:"an RSI breakout",vwap:"a VWAP cross",ha:"a Heikin-Ashi reversal"},
+  confirm:{none:"with no extra filter",rsi:"confirmed by RSI",vwap:"confirmed by VWAP",adx:"only when ADX is above 20",vol:"only on a volume spike"},
+  tf:{1:"1-min",3:"3-min",5:"5-min",15:"15-min"},
+  exit:{std:"exiting at +60% or −20%",tight:"exiting at +30% or −15%",opp:"exiting on the opposite signal",run:"trailing winners"},
+  inst:{CRUDE:"crude oil",NATGAS:"natural gas",GOLD:"gold"},
+  session:{day:"the day session",eve:"the evening session",full:"the whole MCX day"},
+  cexit:{std:"taking 2× my risk",tight:"taking 1.5× my risk",opp:"exiting on the opposite signal",run:"trailing every winner"}
+};
+const SAMPLES = {
+  eq:{market:"eq",hold:"long",size:1000000,count:10,sl:5,entry:"dma",habit:"hold",rule:"both"},
+  fno:{market:"fno",index:"NIFTY",approach:"buy",side:"both",signal:"ema",confirm:"rsi",tf:5,capital:500000,cap:.02,exit:"std"},
+  com:{market:"com",inst:"CRUDE",session:"eve",signal:"st",tf:15,capital:250000,cap:.02,cexit:"std"}
+};
+const questions = a => a.market ? [Q0, ...QS[a.market]] : [Q0];
+const complete = a => !!a.market && QS[a.market].every(q => a[q.key] !== undefined);
+const totalQ = a => a.market ? QS[a.market].length + 1 : 7;
 
-            <div class="bento-grid">
-                <!-- Large Item: Strategy Engine -->
-                <article class="bento-item large glass-panel">
-                    <div class="bento-content">
-                        <div class="icon-box gradient-1">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                            </svg>
-                        </div>
-                        <h3>Visual Strategy Builder</h3>
-                        <p>Drag, drop, and deploy. Build complex strategies using our node-based editor without writing
-                            a single line of code.</p>
-                        <div class="feature-tags">
-                            <span>No-Code</span>
-                            <span>Python Bridge</span>
-                            <span>Version Control</span>
-                        </div>
-                    </div>
-                    <div class="bento-visual strategy-visual"></div>
-                </article>
+function disp(k, a){
+  const v = a[k]; if(v===undefined) return null;
+  if(k==="size"||k==="capital") return INR(v);
+  if(k==="cap") return a.capital ? INR(a.capital*v) : (v*100)+"%";
+  if(k==="index") return v;
+  if(k==="market") return L.market[v];
+  if(k==="sl") return v+"%";
+  if(k==="rule"){ const t = a.sl||5;
+    return v==="guard" ? `let those ${t}% stops do the selling` : v==="rebal" ? "rebalance every month" : `let those ${t}% stops sell and rebalance monthly`; }
+  return L[k][v];
+}
+function sentence(a, slot){
+  const s = (k,ph) => slot(k, ph, disp(k,a));
+  if(a.market==="eq") return `Watch my ${s("size","how much")} portfolio of ${s("count","how many")} stocks, held for ${s("hold","how long")}, with a ${s("sl","what")} stop on each. Buy new ones on ${s("entry","what signal")}. When one falls, I usually ${s("habit","do what")}. From now on, ${s("rule","what")}.`;
+  if(a.market==="fno") return `Trade ${s("index","which index")} by ${s("approach","how")}, ${s("side","which side")}. Enter on ${s("signal","what signal")} on ${s("tf","which")} candles, ${s("confirm","filtered how")}. Use ${s("capital","how much")}, lose no more than ${s("cap","how much")} a day, ${s("exit","exit how")}.`;
+  if(a.market==="com") return `Trade ${s("inst","which")} futures in ${s("session","which session")}. Enter on ${s("signal","what signal")} on ${s("tf","which")} candles. Use ${s("capital","how much")}, lose no more than ${s("cap","how much")} a day, ${s("cexit","exit how")}.`;
+  return `I trade ${s("market","what")}.`;
+}
+const SIG = {
+  ema:["9 EMA crosses above 21 EMA","9 EMA crosses below 21 EMA"],
+  macd:["MACD crosses above its signal line","MACD crosses below its signal line"],
+  bb:["a candle closes above the upper Bollinger Band","a candle closes below the lower Bollinger Band"],
+  st:["Supertrend turns green","Supertrend turns red"],
+  rsi:["RSI crosses above 60","RSI crosses below 40"],
+  vwap:["price closes above VWAP","price closes below VWAP"],
+  ha:["Heikin-Ashi turns green after 3 red and breaks the last high","Heikin-Ashi turns red after 3 green and breaks the last low"]
+};
+const CONF = {none:["",""],rsi:["RSI is above 50","RSI is below 50"],vwap:["price is above VWAP","price is below VWAP"],adx:["ADX is above 20","ADX is above 20"],vol:["volume is above its 20-bar average","volume is above its 20-bar average"]};
+/* white-box rules: [verb, text] pairs */
+function rules(a){
+  const out = [];
+  if(a.market==="eq"){
+    if(a.entry && a.entry!=="none") out.push(["BUY", `a watchlist stock when ${ {dma:"it closes above its 200-day average",hi:"it closes at a new 52-week high",dip:"RSI (14) drops below 30"}[a.entry] }. Max 15% per stock.`]);
+    if(a.rule && a.rule!=="rebal") out.push(["SELL", `any stock that closes ${a.sl||5}% below its highest close.`]);
+    if(a.rule && a.rule!=="guard") out.push(["REBALANCE", "on the last trading day of each month, back to equal weight."]);
+    return out;
+  }
+  if(!a.signal) return out;
+  const tf = a.tf ? ` on ${a.tf}-min candles` : "";
+  const cf = a.confirm && a.confirm!=="none" ? CONF[a.confirm] : ["",""];
+  const cond = i => `${SIG[a.signal][i]}${cf[i] ? " and " + cf[i] : ""}${tf}`;
+  if(a.market==="com"){
+    out.push(["BUY", `${COMSYM[a.inst]||"the"} future when ${cond(0)}.`]);
+    out.push(["SELL", `${COMSYM[a.inst]||"the"} future when ${cond(1)}.`]);
+  } else {
+    const ap = a.approach || "buy";
+    const act = {buy:["BUY ATM CE","BUY ATM PE"], sell:["SELL OTM PE","SELL OTM CE"], hedge:["BUY ATM CE, SELL OTM CE","BUY ATM PE, SELL OTM PE"]}[ap];
+    const ceLeg = ap==="sell" ? 1 : 0; // which condition index involves CE
+    const legs = a.side==="ce" ? [ceLeg] : a.side==="pe" ? [1-ceLeg] : [0,1];
+    legs.forEach(i => out.push([act[i].split(" ")[0], act[i].slice(act[i].indexOf(" ")+1) + ` when ${cond(i)}.`]));
+  }
+  const ex = a.market==="com" ? {std:"at 2× the risk, stop at the last swing",tight:"at 1.5× the risk, stop at the last swing",opp:"on the opposite signal, stop at the last swing",run:"by trailing the stop behind each new swing"}[a.cexit]
+    : {std:"at +60% or −20% of premium, trail after +30%",tight:"at +30% or −15% of premium",opp:"on the opposite signal, with a −20% stop",run:"at −20%, then trail behind the price"}[a.exit];
+  if(ex) out.push(["EXIT", ex + (a.market==="fno" ? ". Square off by 15:15." : ". Square off before 23:30.")]);
+  if(a.capital && a.cap) out.push(["STOP", `for the day after a ${INR(a.capital*a.cap)} loss.`]);
+  return out;
+}
+const COMSYM = {CRUDE:"CRUDEOILM",NATGAS:"NATGASMINI",GOLD:"GOLDM"};
+const plainSentence = a => sentence(a, (k,ph,t)=> t ?? ph);
+/* rows for ticket / config renderings */
+function planRows(a){
+  const qs = questions(a);
+  const rows = qs.map(q => [q.short, q.key, disp(q.key,a)]);
+  if(!a.market) ["Detail 1","Detail 2","Detail 3","Detail 4","Detail 5"].forEach((l,i)=>rows.push([l,"_"+i,null]));
+  return rows;
+}
 
-                <!-- Medium Item: Data -->
-                <article class="bento-item medium glass-panel">
-                    <div class="bento-content">
-                        <div class="icon-box gradient-2">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path
-                                    d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5m18 0v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5m18 0h-3m-12 0H3m6 0h6" />
-                            </svg>
-                        </div>
-                        <h3>Ultra-Low Latency Data</h3>
-                        <p>Direct market access feeds from NSE & BSE. Tick-by-tick precision.</p>
-                    </div>
-                </article>
+/* ---------- equities ---------- */
+function buildEquity(p){
+  const W = 52, r = rng(p.count*31 + p.size/1000 + 3);
+  const vm = {4:1.35,10:1,22:.85}[p.count], trail = (TRAIL[p.hold]||12)/100;
+  const rets = [];
+  for(let w=0; w<W; w++){ const d = w<20 ? .006 : w<29 ? -.027 : .011; rets.push((d + (r()-.5)*.024) * vm); }
+  const M = [1]; rets.forEach(x=>M.push(M[M.length-1]*(1+x)));
+  const Y = [p.size], ev = [], mk = [];
+  let inMkt = true, peak = 1, expo = p.habit==="avg" ? .8 : 1, soldAt = null;
+  for(let w=1; w<=W; w++){
+    const x = rets[w-1]; peak = Math.max(peak, M[w-1]);
+    Y.push(Y[w-1]*(1 + (inMkt ? x*expo : 0)));
+    const dd = M[w]/peak - 1;
+    if(p.habit==="avg" && expo<1 && dd<=-.15){ expo = 1; ev.push({m:w, cls:"", msg:`Your way: bought more at ${pct(dd)}. Cash reserve used up.`}); }
+    if((p.habit==="sell" && inMkt && dd<=-.15) || (p.habit==="miss" && inMkt && dd<=-.21)){
+      inMkt = false; soldAt = peak;
+      ev.push({m:w, cls:"loss", msg:`Your way: ${p.habit==="miss"?"noticed late, ":""}sold at ${pct(dd)}.`}); mk.push({i:w,s:0,c:"loss"});
+    }
+    if(!inMkt && soldAt && M[w] >= soldAt*.98){ inMkt = true; ev.push({m:w, cls:"", msg:"Your way: bought back near the old high."}); mk.push({i:w,s:0,c:"muted"}); soldAt = null; }
+  }
+  if(p.habit==="hold") ev.push({m:24, cls:"", msg:"Your way: held through the fall."});
+  const N = [p.size]; let on = true, pk = 1, tr = 1, exits = 0;
+  const reb = p.rule!=="guard", guard = p.rule!=="rebal", n = p.count;
+  for(let w=1; w<=W; w++){
+    let x = rets[w-1]; if(reb) x = x*.93 + .0005;
+    N.push(N[w-1]*(1 + (on ? x : .0012)));
+    pk = Math.max(pk, M[w]);
+    if(guard){
+      if(on && M[w]/pk-1 <= -trail){
+        on = false; tr = M[w]; exits++;
+        ev.push({m:w, cls:"guard", msg:`Trailing stops hit on ${Math.max(1,Math.round(n*.75))} of ${n} stocks. Moved to cash.`}); mk.push({i:w,s:1,c:"warn"});
+      } else if(!on){ tr = Math.min(tr, M[w]); if(M[w] >= tr*1.06){ on = true; pk = M[w]; ev.push({m:w, cls:"win", msg:"Market 6% off the low. Re-entered in 3 parts."}); mk.push({i:w,s:1,c:"accent"}); } }
+    }
+    if(reb && w%8===0 && on) ev.push({m:w, cls:"order", msg:`Rebalanced. Trimmed ${Math.max(1,Math.round(n/5))} winners, topped up ${Math.max(1,Math.round(n/4))}.`});
+  }
+  ev.push({m:0, cls:"", msg:`Loaded ${n} holdings. Rules armed.`});
+  ev.push({m:52, cls:"", msg:"Year closed. Report sent."});
+  ev.sort((a,b)=>a.m-b.m);
+  const dd = s => { let m=s[0], worst=0; s.forEach(v=>{m=Math.max(m,v); worst=Math.min(worst,v/m-1);}); return worst; };
+  return {kind:"eq", len:W, series:[{d:Y,c:"muted",w:1.5},{d:N,c:"accent",w:2.2,fill:true}], ev, mk, p,
+    res:{y:Y[W], n:N[W], yd:dd(Y), nd:dd(N), exits}};
+}
 
-                <!-- Medium Item: Execution -->
-                <article class="bento-item medium glass-panel">
-                    <div class="bento-content">
-                        <div class="icon-box gradient-3">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                            </svg>
-                        </div>
-                        <h3>Smart Execution</h3>
-                        <p>Intelligent routing algorithms to get you the best fills across brokers.</p>
-                    </div>
-                </article>
+/* ---------- intraday: F&O + MCX ---------- */
+const IDX = {
+  NIFTY:{spot:23063,step:50,unit:65,prem:[72.4,64.2]},
+  BANKNIFTY:{spot:55438,step:100,unit:30,prem:[248.5,212.0]},
+  SENSEX:{spot:73580,step:100,unit:20,prem:[236.0,198.5]}
+};
+const COM = {
+  CRUDE:{sym:"CRUDEOILM",px:8950,mult:10,R:55,dp:0},
+  NATGAS:{sym:"NATGASMINI",px:315.7,mult:250,R:6,dp:1},
+  GOLD:{sym:"GOLDM",px:150890,mult:10,R:600,dp:0}
+};
+const SESS = {day:[540,480], eve:[1020,390], full:[540,870]};
+function buildIntraday(p){
+  const fno = p.market==="fno";
+  const [open,len] = fno ? [555,375] : SESS[p.session];
+  const w0 = 15, w1 = len-45, span = w1-w0;
+  const t1 = w0+Math.round(span*.12), t1x = t1+22, t2 = w0+Math.round(span*.5);
+  const base = fno ? IDX[p.index].spot : COM[p.inst].px;
+  const r = rng((fno?p.index:p.inst).length*97 + len + 7);
+  const vol = base*(fno?.00032:.00045);
+  const px = []; let v = base;
+  for(let m=0;m<=len;m++){
+    const d = m<t1-8 ? -.15 : m<t1 ? -.55 : m<t1x ? .6 : m<t2 ? .05 : m<t2+70 ? .55 : -.05;
+    v += vol*d + (r()-.5)*vol*1.6; px.push(v);
+  }
+  const pin = (a,b,delta)=>{ const d = delta-(px[b]-px[a]); for(let m=a+1;m<=len;m++) px[m] += d*Math.min(1,(m-a)/(b-a)); };
+  const cap = p.capital*p.cap, ev = [], mk = [];
+  const add = (m,cls,msg,fx,extra)=>ev.push(Object.assign({m,cls,msg,fx},extra||{}));
+  const name = fno ? p.index : COM[p.inst].sym;
+  add(0,"",`Session open. Watching ${name}.`);
+  add(w0,"",`Entries allowed from ${clk(open+w0)}.`);
+  add(t1-6,"","Trigger seen. Waiting to confirm.", s=>s.sig++);
+  add(t1-3,"","Filtered out. No trade.");
+  if(fno){
+    const ix = IDX[p.index], ex = {std:{sl:.2},tight:{sl:.15},run:{sl:.2}}[p.exit];
+    const lots = e => Math.min(10, Math.floor((cap*.5)/(e*ex.sl*ix.unit)));
+    const k = m => Math.round(px[m]/ix.step)*ix.step;
+    const side1 = p.style==="cont" ? "CE" : "PE";
+    const e1 = ix.prem[0], l1 = lots(e1);
+    add(t1,"","Signal confirmed.", s=>s.sig++);
+    if(l1<1) add(t1,"guard",`Skipped. 1 lot risks more than half your ${INR(cap)} cap.`);
+    else{
+      const q = l1*ix.unit, sl = e1*(1-ex.sl), loss = (e1-sl)*q;
+      add(t1,"order",`BUY ${p.index} ${k(t1)} ${side1} × ${l1} lot${l1>1?"s":""} @ ${e1.toFixed(2)}`, s=>{s.ord++;mk.push({i:t1,c:"accent"})}, {act:"BUY",ins:`${p.index} ${k(t1)} ${side1}`,qty:q,price:e1.toFixed(2)});
+      add(t1,"order",`Stop-loss placed @ ${sl.toFixed(2)}`, s=>s.ord++, {act:"SL",ins:`${p.index} ${k(t1)} ${side1}`,qty:q,price:sl.toFixed(2)});
+      add(t1x,"loss",`Stop hit. Loss ${INR(loss)}.`, s=>{s.pnl-=loss;mk.push({i:t1x,c:"loss"})}, {act:"SELL",ins:`${p.index} ${k(t1)} ${side1}`,qty:q,price:sl.toFixed(2)});
+    }
+    const e2 = ix.prem[1], l2 = lots(e2);
+    add(t2,"","Signal confirmed.", s=>s.sig++);
+    if(l2<1) add(t2,"guard","Skipped. Too large for your daily cap.");
+    else{
+      const q = l2*ix.unit, mult = p.exit==="tight"?1.3 : p.exit==="std"?1.6 : 1.82;
+      const t2x = Math.min(t2+(p.exit==="tight"?14:p.exit==="std"?55:78), len-20), gain = (e2*mult-e2)*q;
+      add(t2,"order",`BUY ${p.index} ${k(t2)} CE × ${l2} lot${l2>1?"s":""} @ ${e2.toFixed(2)}`, s=>{s.ord++;mk.push({i:t2,c:"accent"})}, {act:"BUY",ins:`${p.index} ${k(t2)} CE`,qty:q,price:e2.toFixed(2)});
+      add(t2,"order",`Stop-loss placed @ ${(e2*(1-ex.sl)).toFixed(2)}`, s=>s.ord++, {act:"SL",ins:`${p.index} ${k(t2)} CE`,qty:q,price:(e2*(1-ex.sl)).toFixed(2)});
+      if(p.exit!=="tight") add(t2+18,"order","Up 30%. Stop moved to cost.", s=>s.ord++, {act:"MOD",ins:`${p.index} ${k(t2)} CE`,qty:q,price:e2.toFixed(2)});
+      add(t2x,"win",`${p.exit==="run"?"Trail hit":"Target hit"} @ ${(e2*mult).toFixed(2)}. Profit ${INR(gain)}.`, s=>{s.pnl+=gain;mk.push({i:t2x,c:"accent"})}, {act:"SELL",ins:`${p.index} ${k(t2)} CE`,qty:q,price:(e2*mult).toFixed(2)});
+    }
+  } else {
+    const c = COM[p.inst], lots = Math.min(10, Math.floor((cap*.5)/(c.R*c.mult)));
+    const f = x => x.toLocaleString("en-IN",{minimumFractionDigits:c.dp,maximumFractionDigits:c.dp});
+    const km = p.cexit==="tight"?1.5 : p.cexit==="std"?2 : 2.6;
+    const t2x = Math.min(t2+(p.cexit==="tight"?20:p.cexit==="std"?50:80), len-20);
+    add(t1,"","Signal confirmed.", s=>s.sig++);
+    if(lots<1){
+      add(t1,"guard",`Skipped. 1 lot risks ${INR(c.R*c.mult)}, over half your cap.`);
+      add(t2,"guard","Skipped again. Nothing placed today.");
+    } else {
+      pin(t1,t1x,c.R); pin(t2,t2x,c.R*km);
+      const e1 = px[t1], loss = c.R*c.mult*lots, e2 = px[t2], gain = c.R*km*c.mult*lots, ins = `${c.sym} FUT`;
+      add(t1,"order",`SELL ${ins} × ${lots} @ ${f(e1)}`, s=>{s.ord++;mk.push({i:t1,c:"accent"})}, {act:"SELL",ins,qty:lots,price:f(e1)});
+      add(t1,"order",`Stop-loss placed @ ${f(e1+c.R)}`, s=>s.ord++, {act:"SL",ins,qty:lots,price:f(e1+c.R)});
+      add(t1x,"loss",`Stop hit. Loss ${INR(loss)}.`, s=>{s.pnl-=loss;mk.push({i:t1x,c:"loss"})}, {act:"BUY",ins,qty:lots,price:f(e1+c.R)});
+      add(t2,"","Signal confirmed.", s=>s.sig++);
+      add(t2,"order",`BUY ${ins} × ${lots} @ ${f(e2)}`, s=>{s.ord++;mk.push({i:t2,c:"accent"})}, {act:"BUY",ins,qty:lots,price:f(e2)});
+      add(t2,"order",`Stop-loss placed @ ${f(e2-c.R)}`, s=>s.ord++, {act:"SL",ins,qty:lots,price:f(e2-c.R)});
+      if(p.cexit==="run") add(t2+30,"order","Stop trailed above cost.", s=>s.ord++, {act:"MOD",ins,qty:lots,price:f(e2+c.R*.3)});
+      add(t2x,"win",`${p.cexit==="run"?"Trail hit":"Target hit"} @ ${f(px[t2x])}. Profit ${INR(gain)}.`, s=>{s.pnl+=gain;mk.push({i:t2x,c:"accent"})}, {act:"SELL",ins,qty:lots,price:f(px[t2x])});
+    }
+  }
+  add(w1,"","Entry window closed.");
+  add(len-15,"guard","Square-off check. Nothing open.");
+  add(len,"","Session closed.");
+  ev.sort((a,b)=>a.m-b.m);
+  return {kind:"day", len, open, series:[{d:px,c:"text",w:1.5,fill:true}], band:[w0,w1], ev, mk, p, cap, name};
+}
+const build = p => p.market==="eq" ? buildEquity(p) : buildIntraday(p);
+const timeLabel = (sim,m) => sim.kind==="eq" ? "Week "+m : clk(sim.open+m);
 
-                <!-- Wide Item: Backtesting -->
-                <article class="bento-item wide glass-panel">
-                    <div class="bento-content row">
-                        <div class="text-side">
-                            <div class="icon-box gradient-4">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 20v-6M6 20V10M18 20V4" />
-                                </svg>
-                            </div>
-                            <h3>Institutional Backtesting</h3>
-                            <p>Simulate years of data in seconds. Account for slippage, fees, and market impact.</p>
-                        </div>
-                        <div class="stat-side">
-                            <div class="stat-box">
-                                <span class="stat-num">10k+</span>
-                                <span class="stat-label">Simulations/sec</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
+/* ---------- chart ---------- */
+function draw(cv, root, sim, upto, marks){
+  const ctx = cv.getContext("2d");
+  const tok = n => getComputedStyle(root).getPropertyValue("--c-"+n).trim();
+  const dpr = devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  if(!W) return;
+  if(cv.width!==W*dpr||cv.height!==H*dpr){ cv.width=W*dpr; cv.height=H*dpr; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const pL=4, pR=64, pT=10, pB=22, all = sim.series.flatMap(s=>s.d);
+  const lo = Math.min(...all), hi = Math.max(...all), rg = (hi-lo)||1;
+  const x = i => pL+(W-pL-pR)*i/sim.len, y = v => pT+(H-pT-pB)*(1-(v-lo)/rg);
+  if(sim.band){ ctx.fillStyle = tok("grid"); ctx.fillRect(x(sim.band[0]),pT,x(sim.band[1])-x(sim.band[0]),H-pT-pB); }
+  ctx.strokeStyle = tok("grid"); ctx.fillStyle = tok("muted"); ctx.font = "11px "+tok("mono"); ctx.lineWidth = 1;
+  for(let i=0;i<=3;i++){ const v = lo+rg*i/3, yy = Math.round(y(v))+.5; ctx.beginPath(); ctx.moveTo(pL,yy); ctx.lineTo(W-pR,yy); ctx.stroke(); ctx.textAlign="left";
+    ctx.fillText(sim.kind==="eq" ? LAKH(v) : Math.round(v).toLocaleString("en-IN"), W-pR+8, yy+4); }
+  const mid = Math.round(sim.len/2);
+  const ticks = sim.kind==="eq" ? [[0,"Week 0"],[26,"Week 26"],[52,"Week 52"]] : [[0,clk(sim.open)],[mid,clk(sim.open+mid)],[sim.len,clk(sim.open+sim.len)]];
+  ticks.forEach(([i,l],k)=>{ ctx.textAlign = k===0?"left":k===2?"right":"center"; ctx.fillText(l, k===2?W-pR:x(i), H-6); });
+  const idle = upto<0, end = idle ? sim.len : Math.max(1,Math.min(sim.len,upto));
+  sim.series.forEach(s=>{
+    ctx.beginPath(); for(let i=0;i<=end;i++){ const X=x(i),Y=y(s.d[i]); i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }
+    ctx.strokeStyle = idle ? tok("idle") : tok(s.c); ctx.lineWidth = s.w; ctx.lineJoin = "round"; ctx.stroke();
+    if(s.fill && !idle){ ctx.lineTo(x(end),H-pB); ctx.lineTo(x(0),H-pB); ctx.closePath(); ctx.fillStyle = tok("accent-soft"); ctx.fill(); }
+  });
+  (marks||[]).forEach(m=>{ const d = sim.series[m.s||0].d; ctx.beginPath(); ctx.arc(x(m.i),y(d[m.i]),4.5,0,Math.PI*2); ctx.fillStyle = tok(m.c); ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle = tok("surface"); ctx.stroke(); });
+  if(!idle && end<sim.len){ const last = sim.series[sim.series.length-1].d; ctx.beginPath(); ctx.arc(x(end),y(last[end]),3.5,0,Math.PI*2); ctx.fillStyle = tok("accent"); ctx.fill(); }
+}
 
-        <!-- Comparison section -->
-        <section class="comparison" aria-label="Why traders should use MyNidhi">
-            <div class="section-header centered">
-                <p class="eyebrow">The Advantage</p>
-                <h2>Why Traders Switch</h2>
-            </div>
+/* ---------- Flow: question state machine ---------- */
+function Flow(root, render){
+  const f = {ans:{}, step:0, pulse:null};
+  f.qs = () => questions(f.ans);
+  f.done = () => complete(f.ans);
+  f.plan = () => f.done() ? f.ans : SAMPLES[f.ans.market||"eq"];
+  f.answer = (qi, oi) => {
+    const q = f.qs()[qi], o = q.opts[oi];
+    if(q.key==="market" && f.ans.market!==o.v) f.ans = {market:o.v}; else f.ans[q.key] = o.v;
+    const qs = f.qs(); let n = 0; while(n<qs.length && f.ans[qs[n].key]!==undefined) n++;
+    f.step = n; f.pulse = q.key; render(f); f.pulse = null; f.onChange && f.onChange();
+  };
+  f.edit = i => { f.step = i; render(f); };
+  f.back = () => { if(f.step>0){ f.step--; render(f); } };
+  f.reset = () => { f.ans = {}; f.step = 0; render(f); f.onChange && f.onChange(); };
+  root.addEventListener("click", e=>{
+    const b = e.target.closest("[data-q],[data-edit],[data-back]"); if(!b || !root.contains(b)) return;
+    if(b.dataset.edit!==undefined) f.edit(+b.dataset.edit);
+    else if(b.dataset.back!==undefined) f.back();
+    else f.answer(+b.dataset.q, +b.dataset.o);
+  });
+  return f;
+}
+function optSub(o, a){ return o.s==="dyn" ? (a.capital ? INR(a.capital*o.v)+" / day" : "") : (o.s||""); }
 
-            <div class="table-container glass-panel">
-                <table class="modern-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th class="competitor-col">Others</th>
-                            <th class="mynidhi-col">MyNidhi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Backtesting Speed</td>
-                            <td class="competitor-col">Slow, Limited</td>
-                            <td class="mynidhi-col">Lightning Fast</td>
-                        </tr>
-                        <tr>
-                            <td>Strategy Creation</td>
-                            <td class="competitor-col">Complex Code</td>
-                            <td class="mynidhi-col">Visual + Code</td>
-                        </tr>
-                        <tr>
-                            <td>Data Latency</td>
-                            <td class="competitor-col">~500ms</td>
-                            <td class="mynidhi-col">&lt; 50ms</td>
-                        </tr>
-                        <tr>
-                            <td>Pricing</td>
-                            <td class="competitor-col">Hidden Fees</td>
-                            <td class="mynidhi-col">Transparent</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+/* ---------- Replay ---------- */
+const running = new Set();
+function Replay(root, flow, opts){
+  opts = opts || {};
+  const $ = r => root.querySelector(`[data-r="${r}"]`);
+  const R = {sim:null, state:null, raf:null, busy:false};
+  const cv = $("chart");
+  const EQL = opts.eqLabels || ["Your way · end","MyNIDHI · end","Worst fall · yours","Worst fall · MyNIDHI"];
+  const DAYL = opts.dayLabels || ["Signals","Orders","Day P&L","Loss cap used"];
+  function frame(p){
+    const eq = p.market==="eq";
+    if($("title")) $("title").textContent = eq ? (opts.eqTitle||"A year of your portfolio, with and without rules.") : p.market==="fno" ? (opts.fnoTitle||"One trading day, run on your plan.") : (opts.comTitle||"One MCX session, run on your plan.");
+    if($("legend")) $("legend").innerHTML = eq
+      ? `<span><i class="ln" style="background:var(--c-muted)"></i>Your way</span><span><i class="ln" style="background:var(--c-accent)"></i>With MyNIDHI</span><span><i class="dt" style="background:var(--c-warn)"></i>Stops hit</span>`
+      : `<span><i class="dt" style="background:var(--c-accent)"></i>Entry / profit</span><span><i class="dt" style="background:var(--c-loss)"></i>Stop-loss</span><span><i class="bx" style="background:var(--c-grid)"></i>Entry window</span>`;
+    (eq?EQL:DAYL).forEach((l,i)=>{ const el=$("l"+(i+1)); if(el) el.textContent = l; });
+    if($("meter")) $("meter").hidden = eq;
+    if($("note")) $("note").textContent = flow.done() ? "Using your plan." : "Sample plan: " + plainSentence(SAMPLES[p.market]);
+    if($("run")) $("run").textContent = flow.done() ? (opts.runMine||"Run my plan") : (opts.runSample||"Run the sample");
+  }
+  function idle(){
+    if(R.busy) return;
+    const p = flow.plan(); R.sim = build(p); R.state = null; frame(p);
+    draw(cv, root, R.sim, -1, []);
+    $("clock").innerHTML = R.sim.kind==="eq" ? "Week 0" : clk(R.sim.open)+"<small> IST</small>";
+    $("ticker").innerHTML = R.sim.kind==="eq" ? `Portfolio <b>${LAKH(p.size)}</b>` : `<b>${R.sim.name}</b> ${Math.round(R.sim.series[0].d[0]).toLocaleString("en-IN")}`;
+    for(let i=1;i<=4;i++){ const v=$("v"+i); if(v){ v.textContent="—"; v.style.color=""; } }
+    $("log").innerHTML = opts.emptyHTML || `<p class="empty">${opts.emptyLog||"Finish the plan, or run the sample."}</p>`;
+    if($("outcome")) $("outcome").hidden = true;
+    if($("status")) $("status").textContent = opts.idleStatus||"Idle";
+    root.classList.remove("is-running");
+  }
+  function stats(){
+    const s = R.state;
+    $("v1").textContent = s.sig; $("v2").textContent = s.ord;
+    $("v3").textContent = sgn(s.pnl); $("v3").style.color = s.pnl<0?"var(--c-loss)":s.pnl>0?"var(--c-accent)":"";
+    s.worst = Math.min(s.worst, s.pnl);
+    const used = Math.round(-s.worst/R.sim.cap*100);
+    $("v4").textContent = used+"%";
+    const bar = $("bar"); if(bar){ bar.style.width = Math.min(100,used)+"%"; bar.style.background = used>60?"var(--c-loss)":used>30?"var(--c-warn)":"var(--c-accent)"; }
+  }
+  function emit(e){
+    if(e.fx) e.fx(R.state);
+    const log = $("log");
+    const html = opts.row ? opts.row(e, timeLabel(R.sim,e.m), R.sim) : `<div class="row ${e.cls||""}"><span class="t">${timeLabel(R.sim,e.m)}</span><span class="m">${e.msg}</span></div>`;
+    log.insertAdjacentHTML("beforeend", html); log.scrollTop = log.scrollHeight;
+  }
+  function finish(){
+    R.busy = false; running.delete(R); root.classList.remove("is-running");
+    if($("run")){ $("run").disabled = false; $("run").textContent = opts.replay||"Replay"; }
+    if($("status")) $("status").textContent = opts.doneStatus||"Done";
+    const o = $("outcome"), s = R.sim;
+    if(s.kind==="eq"){
+      const r = s.res, diff = r.n - r.y;
+      $("v1").textContent = LAKH(r.y); $("v2").textContent = LAKH(r.n);
+      $("v3").textContent = pct(r.yd); $("v4").textContent = pct(r.nd);
+      $("v2").style.color = r.n>=r.y ? "var(--c-accent)" : ""; $("v4").style.color = r.nd>=r.yd ? "var(--c-accent)" : "";
+      if(o) o.innerHTML = r.nd < r.yd
+        ? `Both fell about the same. MyNIDHI ended <b>${sgn(diff)}</b> against your way. Add trailing stops to soften the fall.`
+        : `Your way fell up to <b class="neg">${pct(r.yd)}</b>. With MyNIDHI the worst fall was <b>${pct(r.nd)}</b>` + (diff>=0 ? `, and it ended <b>${INR(diff)}</b> ahead.` : `, giving up <b>${INR(-diff)}</b> of upside for that cushion.`);
+    } else {
+      stats();
+      if(o) o.innerHTML = R.state.ord ? `<b>${R.state.sig} signals</b> seen, <b>${R.state.ord} order actions</b> taken, day closed at <b>${sgn(R.state.pnl)}</b>. You weren't needed once.`
+        : `Every trade was too big for your cap, so <b>nothing was placed</b>. That's the cap working.`;
+    }
+    if(o) o.hidden = false;
+    opts.onFinish && opts.onFinish(R);
+  }
+  R.run = () => {
+    stopAll();
+    const p = flow.plan(); R.sim = build(p); frame(p);
+    R.state = {sig:0, ord:0, pnl:0, worst:0, i:0, marks:[]};
+    for(let i=1;i<=4;i++){ const v=$("v"+i); if(v){ v.textContent="—"; v.style.color=""; } }
+    $("log").innerHTML = ""; if($("outcome")) $("outcome").hidden = true;
+    if($("status")) $("status").textContent = opts.runStatus||"Running";
+    if($("run")) $("run").disabled = true;
+    root.classList.add("is-running");
+    R.busy = true; running.add(R);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DUR = reduce ? 1 : (R.sim.kind==="eq" ? 12000 : 14000), t0 = performance.now(), sim = R.sim;
+    const tick = now => {
+      if(!R.busy) return;
+      const m = Math.min(sim.len, Math.floor((now-t0)/DUR*sim.len));
+      while(R.state.i<sim.ev.length && sim.ev[R.state.i].m<=m){ emit(sim.ev[R.state.i]); R.state.i++; }
+      if(sim.kind==="eq"){
+        R.state.marks = sim.mk.filter(k=>k.i<=m);
+        $("clock").textContent = "Week "+m;
+        $("ticker").innerHTML = `Yours <b>${LAKH(sim.series[0].d[m])}</b> · MyNIDHI <b>${LAKH(sim.series[1].d[m])}</b>`;
+      } else {
+        R.state.marks = sim.mk.slice();
+        $("clock").innerHTML = clk(sim.open+m)+"<small> IST</small>";
+        $("ticker").innerHTML = `<b>${sim.name}</b> ${Math.round(sim.series[0].d[m]).toLocaleString("en-IN")}`;
+        stats();
+      }
+      draw(cv, root, sim, m, R.state.marks);
+      if(m<sim.len) R.raf = requestAnimationFrame(tick); else finish();
+    };
+    R.raf = requestAnimationFrame(tick);
+  };
+  R.stop = () => { if(!R.busy) return; cancelAnimationFrame(R.raf); R.busy = false; running.delete(R); if($("run")) $("run").disabled = false; idle(); };
+  R.redraw = () => { if(!R.sim) return; if(R.busy) return; R.state ? draw(cv, root, R.sim, R.sim.len, R.state.marks) : draw(cv, root, R.sim, -1, []); };
+  R.idle = idle;
+  if($("run")) $("run").addEventListener("click", ()=>R.run());
+  return R;
+}
+function stopAll(){ [...running].forEach(r=>r.stop()); }
 
-        <!-- Contact section -->
-        <section id="contact" class="contact" aria-label="Contact MyNidhi">
-            <div class="section-header">
-                <p class="eyebrow">Get Early Access</p>
-                <h2>Be First. Get Notified.</h2>
-                <p>We're launching soon. Join the waitlist to get early access and exclusive updates. Limited spots
-                    available.</p>
-            </div>
-            <!-- Beautiful Custom Form (Submits to Google Forms) -->
-            <form class="contact-form" id="waitlistForm" aria-label="Waitlist form" autocomplete="off">
-                <div class="form-group">
-                    <label for="name">
-                        <span class="label-text">Name</span>
-                        <span class="required-indicator">*</span>
-                    </label>
-                    <input type="text" id="name" name="name" placeholder="Enter your full name" required
-                        autocomplete="name" />
-                </div>
+return {INR, LAKH, sgn, pct, clk, Q0, QS, L, SAMPLES, TRAIL, questions, complete, totalQ, rules, disp, sentence, plainSentence, planRows, optSub, build, draw, Flow, Replay, stopAll};
+})();
 
-                <div class="form-group">
-                    <label for="email">
-                        <span class="label-text">Email</span>
-                        <span class="required-indicator">*</span>
-                    </label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" required
-                        autocomplete="email" />
-                </div>
+/* ============ MyNIDHI homepage ============ */
+(function(){
+const INR = n => "₹" + Math.round(Math.abs(n)).toLocaleString("en-IN");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-                <button type="submit" class="primary-btn" id="submitBtn">
-                    <span class="btn-content">
-                        <span class="btn-text">Join Waitlist</span>
-                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                    <span class="btn-loader" style="display: none;">
-                        <span class="spinner"></span>
-                        <span>Sending...</span>
-                    </span>
-                </button>
+/* ---------- nav + hero clock ---------- */
+const top = document.querySelector(".top");
+addEventListener("scroll", ()=> top.classList.toggle("sc", scrollY > 6), {passive:true});
+(function(){
+  const c = document.querySelector("[data-clk]"), d = document.querySelector("[data-dist]");
+  let s = 10*3600 + 38*60 + 12, t = 0, dist = 1.4;
+  if(reduce || !c) return;
+  setInterval(()=>{
+    s++; t++;
+    c.textContent = [Math.floor(s/3600), Math.floor(s%3600/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    dist = Math.max(.7, Math.min(2.3, dist + (Math.sin(t*1.7) + Math.sin(t*.53)) * .05));
+    d.textContent = dist.toFixed(1);
+  }, 1000);
+})();
 
-                <div id="formMessage" class="form-message" style="display: none;"></div>
+/* ---------- the 30-second test ---------- */
+const TESTS = {
+  eq:{
+    rules:"Your trading plan: sell any stock 5% below its high, buy only from your watchlist, no stock over 15%, don't sell on noise.",
+    other:"fno", otherLabel:"Try the F&O test",
+    m:[
+      {when:"DAY 4 · 11:20 IST", h:"Your IT stock just fell 5% from its high.", ctx:"Results are next week. <b>It feels too early to sell.</b>",
+       s:[1000,996,1003,992,981,968,950], after:[935,912,884,856,826,800], planAt:6, planLbl:"Rule: sell ₹950",
+       ch:[{b:"Hold. Results will fix it", sm:"Ignore the stop for now", rule:"Ignored the stop", extra:7500, txt:"Results disappointed. It slid to ₹800, down 20%."},
+           {b:"Buy more. It's cheaper", sm:"Add ₹25,000 at ₹950", rule:"Averaged down", extra:11447, txt:"You doubled down. It slid to ₹800 on the whole ₹75,000."},
+           {b:"Sell, as my rule says", sm:"Exit at ₹950", keep:true, txt:"You sold at ₹950."}],
+       plan:"The 5% stop sold it at ₹950. The loss stopped at ₹2,500."},
+      {when:"DAY 12 · 14:05 IST", h:"A smallcap you don't own is up 40% in two weeks.", ctx:"Everyone in your group chat is in. <b>It's not on your watchlist.</b>",
+       s:[1000,1040,1090,1150,1230,1320,1400], after:[1390,1330,1250,1180,1120,1090], planAt:6, planLbl:"Rule: skip",
+       ch:[{b:"Buy ₹50,000 before it runs", sm:"At ₹1,400", rule:"FOMO buy", extra:11071, txt:"You bought near the top. It gave back most of the run."},
+           {b:"Skip it", sm:"Not on my watchlist", keep:true, txt:"You let it go."}],
+       plan:"Not on your watchlist, so nothing was bought."},
+      {when:"DAY 19 · 10:30 IST", h:"The market falls 3% in a day. Headlines say crash.", ctx:"Your portfolio is down ₹14,000 this week. <b>None of your stocks has hit its stop.</b>",
+       s:[494,493,492,490,487,484,480], after:[478,483,490,497,501,505], planAt:6, planLbl:"Rule: hold",
+       ch:[{b:"Sell everything and wait", sm:"Go to cash", rule:"Panic sell", extra:16800, txt:"You sold at the low and bought back a week later, 3.5% higher."},
+           {b:"Hold. My stops will act", sm:"Do nothing", keep:true, txt:"You held."}],
+       plan:"No stop was hit, so nothing was sold. The market recovered within a week."},
+      {when:"DAY 24 · 12:15 IST", h:"Your best stock is up 60% this year and just made a new high.", ctx:"It's now 22% of your portfolio. <b>Your limit is 15%.</b>",
+       s:[800,860,930,1010,1090,1160,1240], after:[1225,1200,1170,1140,1120,1116], planAt:6, planLbl:"Rule: trim to 15%",
+       ch:[{b:"Let it ride. It's my winner", sm:"Keep all ₹1,10,000 in it", rule:"Broke the 15% cap", extra:3500, txt:"It fell 10% the next week. All ₹1,10,000 fell with it."},
+           {b:"Trim it back to 15%", sm:"Sell ₹35,000 at the high", keep:true, txt:"You trimmed it."}],
+       plan:"Trimmed to 15% at the high. When it fell 10%, the hit was ₹3,500 smaller."},
+      {when:"DAY 30 · 20:40 IST", h:"A friend forwards a 'sure-shot' tip. 30% upside, buy before Monday.", ctx:"It isn't on your watchlist, and <b>it's below its 200-day average.</b>",
+       s:[1000,985,970,955,948,940,936], after:[930,905,870,830,790,768], planAt:6, planLbl:"Rule: no buy",
+       ch:[{b:"Buy ₹30,000 on Monday", sm:"Just this once", rule:"Tip trade", extra:5400, txt:"The tip didn't play out. It fell 18% in three weeks."},
+           {b:"Ignore it", sm:"Fails my buy rule", keep:true, txt:"You ignored it."}],
+       plan:"Not on your watchlist and below its 200-day average, so nothing was bought."}
+    ]
+  },
+  fno:{
+    rules:"Your trading plan: trade only on the 9/21 EMA cross, stop −20%, target +60%, stop the day at −₹10,000.",
+    other:"eq", otherLabel:"Try the stocks test",
+    m:[
+      {when:"10:12 IST", h:"NIFTY slips 40 points. Your call is down 16%.", ctx:"You bought NIFTY 23100 CE at ₹118. It's now <b>₹99</b>. Your stop is ₹94.",
+       s:[118,117,115,112,108,103,99], after:[96,94,88,80,72,76], planAt:8, planLbl:"Rule: stop ₹94",
+       ch:[{b:"Move the stop lower", sm:"It'll bounce", rule:"Moved the stop", extra:2340, txt:"NIFTY slid another 50 points. You sold at ₹76."},
+           {b:"Buy one more lot", sm:"Average down at ₹99", rule:"Averaged down", extra:3835, txt:"You averaged to ₹111.7 on 3 lots, then sold at ₹76."},
+           {b:"Leave the stop at ₹94", sm:"Let it work", keep:true, txt:"You left it alone."}],
+       plan:"The stop filled at ₹94. The loss stayed at ₹3,120, as planned."},
+      {when:"11:40 IST", h:"You just took a loss. NIFTY bounces 30 points fast.", ctx:"You're down ₹3,120 today. <b>The bounce feels like your chance.</b>",
+       s:[80,81,83,86,90,93,95], after:[97,92,86,81,84,88], planAt:11, planLbl:"Rule: buy ₹84",
+       ch:[{b:"Jump in to win it back", sm:"Buy 2 lots at ₹95", rule:"Revenge trade", extra:1820, txt:"You bought the top of the bounce. Out at ₹81."},
+           {b:"Wait for my signal", sm:"No crossover yet", keep:true, txt:"You waited."}],
+       plan:"It waited for the 9/21 EMA cross at 12:10 and bought at ₹84."},
+      {when:"13:25 IST", h:"Your trade is up 35%. NIFTY has gone quiet.", ctx:"The call is at <b>₹113</b>. You bought at ₹84. Target +60%, stop now at cost.",
+       s:[84,88,93,99,104,109,113], after:[109,116,122,128,134,131], planAt:11, planLbl:"Rule: target ₹134",
+       ch:[{b:"Book it now", sm:"Sell at ₹113", rule:"Exited early", extra:0, txt:"You sold at ₹113. It went on to ₹134 without you."},
+           {b:"Let the target work", sm:"Stop is at cost", keep:true, txt:"You let it run."}],
+       plan:"The stop sat at cost. The +60% target filled at ₹134.40."},
+      {when:"14:40 IST", h:"A fresh signal fires. You've already lost ₹9,400 today.", ctx:"Your daily cap is ₹10,000. <b>One more stop-out would breach it.</b>",
+       s:[96,97,99,101,102,103,104], after:[101,97,92,88,85,83], planAt:6, planLbl:"Rule: cap reached",
+       ch:[{b:"Take it. This one will work", sm:"Buy 2 lots at ₹104", rule:"Traded past the cap", extra:2700, txt:"It stopped out. The day ended ₹12,100 down, past your cap."},
+           {b:"Stop for the day", sm:"Cap first", keep:true, txt:"You stopped."}],
+       plan:"The trade's stop-loss would breach the cap, so it was skipped. The day stayed within ₹10,000."},
+      {when:"TUESDAY · EXPIRY · 13:50 IST", h:"Expiry day. A far 23300 CE is trading at ₹4.", ctx:"It needs NIFTY up 200 points by 15:30. <b>It feels like a cheap lottery ticket.</b>",
+       s:[9,8,7,6,5,4.5,4], after:[3.5,2.8,2,1.2,.5,0], planAt:6, planLbl:"Rule: no signal",
+       ch:[{b:"Buy 10 lots for ₹2,600", sm:"What's the worst that happens?", rule:"Lottery trade", extra:2600, txt:"NIFTY didn't move 200 points. It expired at zero."},
+           {b:"Skip it", sm:"No signal, no trade", keep:true, txt:"You skipped it."}],
+       plan:"No signal, so no trade. The option expired worthless."}
+    ]
+  }
+};
+const card = document.querySelector("[data-card]"), slots = document.querySelector("[data-slots]"), sp = document.querySelector("[data-sp]");
+let tk = "eq", ti = 0, hist = [];
 
-                <p class="form-footer">We'll notify you when we launch. No spam. Promise.</p>
-            </form>
-        </section>
-    </main>
+function spark(m, revealed){
+  const all = m.s.concat(m.after), n = all.length, W = 600, H = 120, pad = 10;
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const x = i => pad + (W-2*pad) * i/(n-1), y = v => pad + (H-2*pad) * (1-(v-lo)/((hi-lo)||1));
+  const path = arr => arr.map(([i,v],k)=>`${k?"L":"M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const before = m.s.map((v,i)=>[i,v]);
+  const after = [[m.s.length-1, m.s[m.s.length-1]], ...m.after.map((v,i)=>[m.s.length+i,v])];
+  const nowX = x(m.s.length-1), nowY = y(m.s[m.s.length-1]);
+  const pi = Math.min(m.planAt, n-1), px = x(pi), py = y(all[pi]);
+  const lblX = Math.min(Math.max(px, 70), W-70);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H+26}" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="${nowX}" y1="0" x2="${nowX}" y2="${H}" stroke="#243044" stroke-dasharray="3 4"/>
+    <path d="${path(before)}" fill="none" stroke="#e7ebf0" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    ${revealed ? `<path d="${path(after)}" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="${reduce?"0.01":"0.9"}s" fill="freeze"/></path>
+      <circle cx="${px}" cy="${py}" r="6" fill="#6fd3c1" stroke="#141c2b" stroke-width="2.5"/>
+      <text x="${lblX}" y="${H+20}" text-anchor="middle" fill="#6fd3c1" font-family="JetBrains Mono,monospace" font-size="12">${m.planLbl}</text>`
+      : `<circle cx="${nowX}" cy="${nowY}" r="5" fill="#e7ebf0"/><circle cx="${nowX}" cy="${nowY}" r="11" fill="none" stroke="rgba(231,235,240,.3)"/><text x="${Math.min(nowX, W-30)}" y="${H+20}" text-anchor="middle" fill="#8b94a3" font-family="JetBrains Mono,monospace" font-size="12">NOW</text>`}
+  </svg>`;
+}
+function renderSlots(){
+  const T = TESTS[tk];
+  slots.innerHTML = T.m.map((m,i)=>{
+    const h = hist[i];
+    if(!h) return `<li><i>${i+1}</i><span>${m.when.split(" · ")[0].replace("DAY","Day")}${i===ti && hist.filter(Boolean).length<T.m.length ? " · now" : ""}</span></li>`;
+    return `<li class="${h.keep?"k":"b"}"><i>${h.keep?"✓":"✕"}</i><span>${h.keep?"Rule kept":h.rule}<small>${h.extra?`Cost ${INR(h.extra)} beyond your trading plan`:(h.keep?"As planned":"No extra loss this time")}</small></span></li>`;
+  }).join("");
+}
+function head(){
+  return `<div class="t-top"><div class="seg" role="group" aria-label="Choose a test"><button data-tk="eq" aria-pressed="${tk==="eq"}">Stocks</button><button data-tk="fno" aria-pressed="${tk==="fno"}">F&amp;O</button></div><span class="t-step">${hist.filter(Boolean).length<TESTS[tk].m.length ? `${ti+1} of ${TESTS[tk].m.length}` : "Done"}</span></div>`;
+}
+function ask(){
+  const m = TESTS[tk].m[ti];
+  card.innerHTML = head() + `<p class="t-when">${m.when}</p><h3 class="t-h">${m.h}</h3><p class="t-ctx">${m.ctx}</p>${spark(m,false)}
+    <div class="t-ch" style="--n:${m.ch.length}" role="group" aria-label="What would you do?">${m.ch.map((c,i)=>`<button data-c="${i}">${c.b}<small>${c.sm}</small></button>`).join("")}</div>
+    <div class="t-foot"><span class="verdict">What would you actually do?</span></div>`;
+  renderSlots();
+}
+function answer(i){
+  const m = TESTS[tk].m[ti], c = m.ch[i];
+  hist[ti] = {keep:!!c.keep, rule:c.rule, extra:c.keep?0:(c.extra||0)};
+  card.querySelectorAll("[data-c]").forEach(b=>{ b.disabled = true; b.classList.add(+b.dataset.c===i ? "pick" : "dim"); });
+  card.querySelector(".spark").outerHTML = spark(m,true);
+  const last = ti===TESTS[tk].m.length-1;
+  card.querySelector(".t-foot").insertAdjacentHTML("beforebegin", `<div class="reveal"><div class="y"><span>What happened</span>${c.txt}</div><div class="p"><span>What your trading plan did</span>${m.plan}</div></div>`);
+  card.querySelector(".t-foot").innerHTML = `<span class="verdict">${c.keep ? `<b class="ok">Rule kept.</b> Most people don't, with money moving.` : `<b class="no">Rule broken: ${c.rule}.</b> ${c.extra ? `${INR(c.extra)} more than your trading plan allowed.` : "No extra loss this time. That's how it becomes a habit."}`}</span><button class="btn light sm" data-next>${last?"See my score":"Next situation"} →</button>`;
+  renderSlots();
+  card.querySelector("[data-next]").focus({preventScroll:true});
+}
+function done(){
+  const T = TESTS[tk], kept = hist.filter(h=>h.keep).length, cost = hist.reduce((a,h)=>a+h.extra,0);
+  const n = T.m.length;
+  card.innerHTML = head() + `<h3 class="end-h">You followed <em class="${kept===n?"g":""}">${kept} of your ${n}</em> rules.</h3>
+    <p class="t-ctx" style="margin-top:12px">${kept===n ? "Rare. Most people break at least one when money is moving. MyNIDHI follows every one, every session, even when you're busy." : cost ? `Breaking them cost <b>${INR(cost)}</b> more than your trading plan allowed. MyNIDHI follows every rule, every session, even when you're busy.` : "It didn't cost you this time. MyNIDHI follows every rule, every session, so it never becomes a habit."}</p>
+    <div class="t-foot"><a class="btn light" href="#build">Build my trading plan</a><button class="btn sm" style="color:#e7ebf0;border-color:#243044;background:transparent" data-tk="${T.other}">${T.otherLabel}</button></div>`;
+  renderSlots();
+}
+function start(k){ tk = k; ti = 0; hist = []; sp.textContent = TESTS[tk].rules; ask(); }
+card.addEventListener("click", e=>{
+  const s = e.target.closest("[data-tk]"); if(s){ start(s.dataset.tk); return; }
+  const c = e.target.closest("[data-c]"); if(c && !c.disabled){ answer(+c.dataset.c); return; }
+  if(e.target.closest("[data-next]")){ if(ti<TESTS[tk].m.length-1){ ti++; ask(); } else done(); }
+});
+start("eq");
+window.MNTest = {state:()=>({tk,ti,hist})};
 
-    <footer class="site-footer">
-        <div class="footer-glow"></div>
-        <div class="footer-container">
-            <div class="footer-col footer-brand">
-                <div class="brand">
-                    <div class="logo-mark">
-                        <img src="assets/JustLogo.png" alt="MyNidhi logo" class="logo-icon" />
-                    </div>
-                    <span class="brand-name">MyNidhi</span>
-                </div>
-                <p>The institutional-grade algorithmic trading platform for everyone. Built for speed, reliability, and
-                    simplicity.</p>
-            </div>
+/* ---------- a day with MyNIDHI ---------- */
+const DAY = {
+  eq:[
+    ["08:50","Commute","CHECK","Broker connected. 10 holdings matched with your demat. Each stop set 5% under its high."],
+    ["09:15","Stand-up meeting","WATCH","Market opens. Every holding checked on every tick."],
+    ["10:40","Client call","SELL","Your pharma stock fell 5% off its high. Sold at ₹1,862. Alert sent."],
+    ["12:30","Lunch","RAISE","Three stocks made new highs. Their stops moved up with them."],
+    ["14:10","Deep work","SKIP","A hot smallcap is up 12% today. Not on your watchlist. Ignored."],
+    ["15:20","School pickup","BUY","A watchlist stock closed above its 200-day average. Bought ₹40,000, 8% of the portfolio."],
+    ["15:35","Chai","NOTE","Daily note sent: 1 sale, 1 buy, 3 stops raised, nothing over 15%."],
+    ["30 Sep","Month end","REBALANCE","Your bank stock had grown to 19%. Trimmed back to 15%."]
+  ],
+  fno:[
+    ["09:00","Breakfast","CHECK","Margin checked. Daily cap of ₹10,000 armed. Kill switch tested."],
+    ["09:40","Commute","BUY","9 EMA crossed above 21, RSI 58. Bought 2 lots NIFTY 23100 CE at ₹118, stop ₹94 placed with it."],
+    ["10:18","Stand-up meeting","STOP","Stop filled at ₹94. Loss ₹3,120, 31% of today's cap. Alert sent."],
+    ["11:40","Client call","SKIP","NIFTY bounced 30 points. No crossover yet, so no trade."],
+    ["12:10","Lunch","BUY","Crossover confirmed. Bought 2 lots at ₹84, stop ₹67."],
+    ["13:05","Deep work","MODIFY","Up 30%. Stop moved to cost, ₹84."],
+    ["14:15","Deep work","SELL","+60% target hit at ₹134.40. Position closed, stop cancelled."],
+    ["15:15","Meeting","CHECK","Square-off check. Nothing left open."],
+    ["15:35","Chai","NOTE","Daily note sent: 2 trades, 1 stop, 1 target, 0 rules broken."]
+  ]
+};
+const dayBox = document.querySelector("[data-day]");
+function renderDay(k){
+  document.querySelectorAll("[data-dt]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.dt===k)));
+  const cls = t => /BUY/.test(t)?"buy":/SELL/.test(t)?"sell":/STOP/.test(t)?"stop":"";
+  dayBox.innerHTML = `<div class="dh"><span>Time</span><span>You</span><span>MyNIDHI</span></div>` +
+    DAY[k].map(([t,y,g,m])=>`<div class="dr ${cls(g)?"hl":""}"><span class="t">${t}</span><span class="you">${y}</span><div class="mn"><span class="tg ${cls(g)}">${g}</span><p>${m}</p></div></div>`).join("");
+}
+document.querySelectorAll("[data-dt]").forEach(b=>b.addEventListener("click", ()=>renderDay(b.dataset.dt)));
+renderDay("eq");
 
-            <div class="footer-col">
-                <h4>Platform</h4>
-                <ul class="footer-links">
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#about">Technology</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#api">API Docs</a></li>
-                </ul>
-            </div>
+/* ---------- rules builder ---------- */
+const th = document.querySelector("[data-thread]"), go = document.querySelector("[data-go]");
+function render(f){
+  const qs = f.qs(), a = f.ans, n = qs.filter(q=>a[q.key]!==undefined).length, tot = Core.totalQ(a);
+  th.innerHTML = qs.map((q,i)=>{
+    if(i>f.step) return "";
+    if(a[q.key]!==undefined && i!==f.step){ const o = q.opts.find(o=>o.v===a[q.key]); return `<div class="q done"><span><small>${q.q}</small><b>${o.b}</b></span><button class="link" data-edit="${i}">Change</button></div>`; }
+    return `<div class="q"><span class="lbl">Question ${i+1} of ${tot}</span><h3 id="pq${i}">${q.q}</h3>${q.why?`<p class="qwhy">${q.why}</p>`:""}<div class="opts" role="group" aria-labelledby="pq${i}">${q.opts.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><b>${o.b}</b>${Core.optSub(o,a)?`<small>${Core.optSub(o,a)}</small>`:""}</button>`).join("")}</div></div>`;
+  }).join("") + (f.done() && f.step>=qs.length ? `<div class="ready"><span class="lbl" style="color:var(--brand)">Trading plan ready</span><h3>That's the whole setup.</h3><p>Join the waitlist and run this trading plan on paper as soon as we launch.</p><div><a class="btn brand" href="#join">Get early access</a></div></div>` : "");
+  document.querySelector("[data-sent]").innerHTML = a.market ? Core.sentence(a,(k,ph,t)=>`<span class="sl ${t?"f":"e"}">${t??ph}</span>`) : `I trade <span class="sl e">what</span>. Start with the first question.`;
+  document.querySelector("[data-prog]").innerHTML = Array.from({length:tot},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+  document.querySelector("[data-pn]").textContent = f.done() ? "Done. That's the whole setup." : `${tot-n} question${tot-n===1?"":"s"} left`;
+  const rl = Core.rules(a); document.querySelector("[data-rules]").hidden = !rl.length;
+  document.querySelector("[data-rl]").innerHTML = rl.map(([v,t])=>`<li><b class="${/BUY/.test(v)?"buy":/SELL/.test(v)?"sell":v==="STOP"?"stop":""}">${v}</b><span>${t}</span></li>`).join("");
+  go.style.pointerEvents = f.done() ? "" : "none"; go.style.opacity = f.done() ? "" : ".4"; go.setAttribute("aria-disabled", String(!f.done()));
+}
+const flow = Core.Flow(document.getElementById("plan"), render);
+render(flow);
+})();
 
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul class="footer-links">
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#careers">Careers</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
+/* ============ waitlist (Google Forms) ============ */
+(function(){
+  const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSchkG7CEUnSDcj5vezjasCh5zmJhl3ZKFzQ-pJ8l2qYxM9aTQ/formResponse";
+  const F = {name:"entry.841741905", email:"entry.2047795414"};
+  const form = document.getElementById("waitlistForm"); if(!form) return;
+  const msg = document.getElementById("wl-msg"), btn = document.getElementById("wl-btn");
+  const frame = document.createElement("iframe"); frame.name = "wl_frame"; frame.hidden = true; frame.title = "waitlist"; document.body.appendChild(frame);
+  const say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim();
+    if(!name || !email){ say("Please add your name and email.", true); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say("That email doesn't look right. Check it and try again.", true); return; }
+    btn.disabled = true; btn.textContent = "Joining…"; say("");
+    const f = document.createElement("form"); f.method = "POST"; f.action = FORM_ACTION; f.target = "wl_frame"; f.hidden = true;
+    [[F.name,name],[F.email,email]].forEach(([k,v])=>{ const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+    document.body.appendChild(f); f.submit();
+    setTimeout(()=>{ f.remove(); form.reset(); btn.disabled = false; btn.textContent = "Join the waitlist"; say("You're on the list. We'll email you when MyNIDHI opens."); }, 900);
+  });
+})();
 
-            <div class="footer-col">
-                <h4>Legal</h4>
-                <ul class="footer-links">
-                    <li><a href="#privacy">Privacy Policy</a></li>
-                    <li><a href="#terms">Terms of Service</a></li>
-                    <li><a href="#disclaimer">Risk Disclosure</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> MyNidhi Technologies Pvt Ltd. All rights reserved.</p>
-            <a href="#top" class="back-to-top">Back to top</a>
-        </div>
-    </footer>
-
-    <script src="script.js" defer></script>
+</script>
 </body>
-
 </html>
