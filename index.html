@@ -69,32 +69,93 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:920px){.top .wrap{grid-template-columns:1fr auto}.links{display:none}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:64px;align-items:center;padding-block:72px 64px}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center;padding-block:84px 72px}
 @media (max-width:960px){.hero{grid-template-columns:1fr;gap:48px;padding-block:44px 48px}}
-.hero h1{font-size:clamp(40px,4.8vw,66px);line-height:1.04;margin-top:18px}
+.hero::before{content:"";position:absolute;inset:-60px -28px -40px -28px;z-index:-1;background:
+  radial-gradient(60% 55% at 12% 22%, rgba(13,122,105,.10) 0%, rgba(13,122,105,0) 60%),
+  radial-gradient(45% 50% at 95% 85%, rgba(194,65,12,.07) 0%, rgba(194,65,12,0) 65%),
+  radial-gradient(60% 60% at 78% 15%, rgba(11,18,32,.04) 0%, rgba(11,18,32,0) 70%);
+  pointer-events:none;border-radius:32px}
+.hero::after{content:"";position:absolute;inset:-60px -28px -40px -28px;z-index:-1;pointer-events:none;background-image:
+  radial-gradient(rgba(11,18,32,.08) 1px, transparent 1.4px);
+  background-size:22px 22px;background-position:0 0;
+  -webkit-mask-image:radial-gradient(55% 60% at 50% 45%, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 80%);
+          mask-image:radial-gradient(55% 60% at 50% 45%, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 80%);
+  opacity:.55}
+@media (max-width:560px){.hero::before,.hero::after{inset:-40px -18px -30px -18px}}
+.hero h1{font-size:clamp(40px,5vw,72px);line-height:1.02;margin-top:18px;letter-spacing:-.04em}
 .hero h1 span{color:var(--brand)}
 .hero .lede{font-size:19px;color:var(--muted);margin-top:22px;max-width:40ch}
 .hero .lede b{color:var(--ink);font-weight:600}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hero .fine{margin-top:18px;font-size:13.5px;color:var(--faint)}
-.mock{position:relative;padding:0 0 76px 28px}
-@media (max-width:560px){.mock{padding:0 0 60px 0}}
-.app{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 4px rgba(11,18,32,.04),0 40px 80px -30px rgba(11,18,32,.25);overflow:hidden}
-.app-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.app-h b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:-.01em}
-.app-h .live{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--brand);font-weight:600}
-.app-h .live i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pls 2s infinite}
-@keyframes pls{0%{box-shadow:0 0 0 0 rgba(13,122,105,.5)}70%{box-shadow:0 0 0 7px rgba(13,122,105,0)}100%{box-shadow:0 0 0 0 rgba(13,122,105,0)}}
-.rule{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.rule:last-child{border-bottom:0}
-.rule .tag{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;padding:4px 7px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.rule .tag.st{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
-.rule p{font-size:14.5px;font-weight:500;line-height:1.35}
-.rule small{display:block;font-size:12.5px;color:var(--faint);font-weight:400;margin-top:2px}
-.rule .state{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.state.on{background:var(--brand-soft);color:var(--brand-2)}
-.state.wait{background:var(--bg);color:var(--muted)}
-.toast{position:absolute;left:0;bottom:0;width:min(330px,88%);background:var(--night);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 48px -16px rgba(11,18,32,.5);display:grid;grid-template-columns:32px 1fr;gap:12px;animation:rise .7s .4s both cubic-bezier(.2,.7,.2,1)}
+
+/* premium browser-chrome mock */
+.mock{position:relative;padding:0 0 86px 0}
+@media (max-width:560px){.mock{padding:0 0 70px 0}}
+.frame{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:
+  0 1px 2px rgba(11,18,32,.04),
+  0 4px 10px rgba(11,18,32,.04),
+  0 24px 50px -16px rgba(11,18,32,.18),
+  0 60px 110px -40px rgba(11,18,32,.28);
+  overflow:hidden}
+.frame::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.fr-top{display:flex;align-items:center;gap:12px;padding:11px 14px;background:linear-gradient(180deg,#fafbfc 0%,#f3f5f7 100%);border-bottom:1px solid var(--line)}
+.fr-lights{display:flex;gap:6px;flex:none}
+.fr-lights i{width:11px;height:11px;border-radius:50%;background:#e4e7ec;box-shadow:inset 0 0 0 1px rgba(11,18,32,.06)}
+.fr-lights i:nth-child(1){background:#ff5f57}
+.fr-lights i:nth-child(2){background:#febc2e}
+.fr-lights i:nth-child(3){background:#28c840}
+.fr-url{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-family:var(--mono);font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-url svg{flex:none;opacity:.55}
+.fr-url b{color:var(--ink);font-weight:500}
+.fr-dots{flex:none;display:flex;gap:3px;padding:4px 6px}
+.fr-dots i{width:3px;height:3px;border-radius:50%;background:#8b94a3}
+.app2{display:grid;grid-template-columns:140px 1fr;min-height:420px}
+@media (max-width:560px){.app2{grid-template-columns:68px 1fr;min-height:0}}
+.app2-side{background:#fafbfc;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.app2-side .sb-brand{display:flex;align-items:center;gap:8px;padding:4px 10px 14px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:-.01em}
+.app2-side .sb-brand i{width:18px;height:18px;border-radius:5px;background:var(--brand);display:inline-block;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+@media (max-width:560px){.app2-side .sb-brand span,.app2-side a span{display:none}}
+.app2-side a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--muted);font-weight:500;text-decoration:none}
+.app2-side a svg{flex:none;opacity:.6}
+.app2-side a.on{background:var(--brand-soft);color:var(--brand-2)}
+.app2-side a.on svg{opacity:1;color:var(--brand)}
+.app2-side .sb-foot{margin-top:auto;padding:10px;display:flex;gap:9px;align-items:center;font-size:12px;color:var(--faint)}
+.app2-side .sb-foot i{width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-2);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.app2-main{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.app2-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.app2-h .ttl{display:flex;flex-direction:column;gap:3px;min-width:0}
+.app2-h .ttl b{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.015em}
+.app2-h .ttl small{font-size:12px;color:var(--faint);font-family:var(--mono)}
+.app2-h .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.pill.live{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.pill.live i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:pls 2s infinite}
+.pill.gain{background:var(--brand-soft);color:var(--brand-2);border-color:transparent;font-family:var(--mono)}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(13,122,105,.45)}70%{box-shadow:0 0 0 7px rgba(13,122,105,0)}100%{box-shadow:0 0 0 0 rgba(13,122,105,0)}}
+.eq{position:relative;height:150px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:
+  linear-gradient(180deg, rgba(13,122,105,.04) 0%, rgba(13,122,105,0) 60%),
+  #fff;overflow:hidden}
+.eq .sp-h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.eq svg{position:absolute;inset:22px 12px 8px 12px;width:calc(100% - 24px);height:calc(100% - 30px);display:block}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.row2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row2:last-child{border-bottom:0}
+.row2 .tg{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;padding:3px 6px;border-radius:5px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.row2 .tg.st{background:var(--brand-soft);color:var(--brand-2);border-color:transparent}
+.row2 p{font-size:13px;font-weight:500;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2 .st2{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.st2.ok{background:var(--brand-soft);color:var(--brand-2)}
+.st2.wt{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.st2.mch{background:#fff5e6;color:var(--gut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats .st{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+.stats .st small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.stats .st b{display:block;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.015em;margin-top:3px}
+.stats .st b.g{color:var(--brand-2)}
+.stats .st b.o{color:var(--gut)}
+.toast{position:absolute;left:0;bottom:0;width:min(330px,88%);background:var(--night);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 24px 48px -16px rgba(11,18,32,.5);display:grid;grid-template-columns:32px 1fr;gap:12px;animation:rise .7s .4s both cubic-bezier(.2,.7,.2,1);z-index:2}
 .toast .ic{width:32px;height:32px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
 .toast b{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
 .toast b span{font-weight:400;color:#8b94a3;font-size:12px}
@@ -163,20 +224,57 @@ section.sec{padding-block:104px}
 .seg{display:inline-flex;background:#0b1220;border:1px solid var(--night-line);border-radius:12px;padding:3px}
 .seg button{border:0;background:transparent;color:#9aa4b2;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:500}
 .seg button[aria-pressed=true]{background:#e7ebf0;color:var(--ink);font-weight:600}
-.t-step{font-family:var(--mono);font-size:12px;color:#8b94a3}
+.t-step{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:#8b94a3}
+.t-pips{display:inline-flex;gap:4px}
+.t-pips i{width:18px;height:4px;border-radius:2px;background:#243044}
+.t-pips i.on{background:#e7ebf0}
+.t-pips i.k{background:#6fd3c1}
+.t-pips i.b{background:#fb923c}
+.night .eyebrow.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 11px 6px 9px;border:1px solid rgba(111,211,193,.35);border-radius:999px;background:rgba(13,122,105,.16)}
 .t-when{font-family:var(--mono);font-size:12.5px;color:#6fd3c1;margin-top:26px}
 .t-h{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#fff;margin-top:8px}
 .t-ctx{color:#9aa4b2;margin-top:8px;font-size:16px}
 .t-ctx b{color:#e7ebf0;font-weight:500}
-.spark{margin-top:20px;width:100%;height:150px;display:block}
-.t-ch{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin-top:22px}
-@media (max-width:560px){.t-ch{grid-template-columns:1fr}}
-.t-ch button{text-align:left;background:#0b1220;border:1px solid var(--night-line);border-radius:14px;padding:16px 18px;color:#fff;font-weight:600;font-size:16px;transition:border-color .15s,background .15s}
-.t-ch button:hover{border-color:#6fd3c1}
-.t-ch button small{display:block;font-weight:400;font-size:13.5px;color:#8b94a3;margin-top:3px}
+.t-chart{position:relative;margin-top:20px;height:170px;border:1px solid var(--night-line);border-radius:14px;background:#0b1220;overflow:hidden}
+.t-chart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#f3f5f8;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(231,235,240,.16)}
+.t-dot.t-rule{width:12px;height:12px;background:#6fd3c1;box-shadow:0 0 0 3px #0b1220}
+.t-tag{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:11.5px;line-height:1;padding:5px 7px;border-radius:7px;white-space:nowrap;background:#1a2538;color:#c9d0da;border:1px solid var(--night-line)}
+.t-tag b{font-weight:500;color:#fff;margin-left:4px}
+.t-tag.t-hi{top:16px}
+.t-tag.t-lo{top:calc(100% - 16px)}
+.t-tag.t-rule{background:#10332f;border-color:rgba(111,211,193,.45);color:#6fd3c1}
+.t-tag.t-end{left:auto;right:8px;transform:translateY(-50%);background:#3a2112;border-color:rgba(251,146,60,.45);color:#fdba74}
+.t-next{position:absolute;left:75%;top:50%;transform:translate(-50%,-50%);font-size:13.5px;color:#6b7686;white-space:nowrap}
+@media (max-width:560px){.t-chart{height:150px}.t-next{font-size:12.5px}}
+.t-prompt{margin:22px 0 10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#6fd3c1}
+.t-ch{display:flex;flex-direction:column;gap:10px}
+@media (max-width:560px){.t-ch{gap:12px}}
+.t-ch button{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:14px;align-items:center;text-align:left;background:#0b1220;border:1.5px solid var(--night-line);border-radius:14px;padding:16px 16px 16px 14px;color:#fff;font-weight:500;font-size:15px;line-height:1.3;transition:border-color .15s,background .15s,transform .1s,box-shadow .15s;min-height:72px}
+.t-ch button .bdg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:#6fd3c1;background:rgba(111,211,193,.08);border:1px solid rgba(111,211,193,.25);flex:none}
+.t-ch button .bd{min-width:0;display:flex;flex-direction:column;gap:3px}
+.t-ch button .bd b{font-weight:600;font-size:15.5px;color:#fff}
+.t-ch button .bd small{font-weight:400;font-size:13px;color:#8b94a3;line-height:1.35}
+.t-ch button .arr{color:#8b94a3;flex:none;transition:transform .15s,color .15s}
+.t-ch button:hover{border-color:#6fd3c1;background:#0f1a2a}
+.t-ch button:hover .arr{transform:translateX(3px);color:#6fd3c1}
+.t-ch button:active{transform:scale(.99);background:#0f1a2a}
+.t-ch button:focus-visible{outline:2px solid #6fd3c1;outline-offset:2px}
 .t-ch button[disabled]{cursor:default}
-.t-ch button.dim{opacity:.35}
-.t-ch button.pick{border-color:#e7ebf0}
+.t-ch button[disabled]:hover{background:#0b1220;border-color:var(--night-line)}
+.t-ch button[disabled]:hover .arr{transform:none;color:#8b94a3}
+.t-ch button.dim{opacity:.32}
+.t-ch button.dim .bdg{background:transparent;border-color:var(--night-line);color:#8b94a3}
+.t-ch button.pick{border-color:#6fd3c1;background:rgba(13,122,105,.14)}
+.t-ch button.pick .bdg{background:#6fd3c1;border-color:#6fd3c1;color:var(--night)}
+.t-ch button.pick .arr{color:#6fd3c1}
+@media (max-width:560px){
+  .t-ch button{padding:16px 14px;min-height:76px;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;font-size:15px}
+  .t-ch button .bdg{width:32px;height:32px;font-size:12.5px}
+  .t-ch button .bd b{font-size:15.5px}
+  .t-ch button .bd small{font-size:13px}
+  .t-prompt{margin-top:20px}
+}
 .reveal{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:rise .45s both}
 @media (max-width:560px){.reveal{grid-template-columns:1fr}}
 .reveal div{border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.45}
@@ -274,6 +372,18 @@ section.sec{padding-block:104px}
 .ready p{color:var(--muted);font-size:15px}
 
 /* safety + faq */
+.sample{margin-top:24px;font-size:15.5px;color:var(--muted);max-width:78ch}
+.sample b{color:var(--ink);font-weight:600}
+.sample a{color:var(--brand);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.ledger{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.lg{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 36px;padding:28px;border-top:1px solid var(--line)}
+.lg:first-child{border-top:0}
+.lg h3{font-size:19px;letter-spacing:-.02em}
+.lg dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}
+.lg dt{font-weight:600;font-size:15.5px}
+.lg dd{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+@media (max-width:860px){.lg{grid-template-columns:1fr;gap:14px;padding:22px 20px}}
+@media (max-width:560px){.lg dl{grid-template-columns:1fr;gap:14px}}
 .safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:900px){.safe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.safe{grid-template-columns:1fr}}
@@ -320,7 +430,7 @@ footer p{max-width:82ch}
     <img src="assets/logo-128.png" width="32" height="32" alt="" style="display:block">
     <span class="wm"><span class="my">My</span><span class="nd">NIDHI</span></span>
   </a>
-  <nav class="links"><a href="#how">How it works</a><a href="#markets">Markets</a><a href="#test">Take the test</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></nav>
+  <nav class="links"><a href="#test">Take the test</a><a href="#how">How it works</a><a href="#markets">Markets</a><a href="#inside">What's inside</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></nav>
   <div class="acts"><a class="btn pri sm" href="#join">Get early access</a></div>
 </div></header>
 
@@ -331,16 +441,57 @@ footer p{max-width:82ch}
       <span class="eyebrow">Stocks · F&amp;O · MCX · No coding</span>
       <h1>Algorithmic trading,<br><span>made effortless.</span></h1>
       <p class="lede">Pick your signals, stops and limits in plain English. MyNIDHI turns them into an algorithm that <b>places, protects and exits every order</b> in your own broker account, even when you're not watching.</p>
-      <div class="cta"><a class="btn pri" href="#build">Build my trading plan</a><a class="btn sec" href="#join">Get early access</a></div>
+      <div class="cta"><a class="btn pri" href="#build">Build my trading plan</a><a class="btn sec" href="#test">Take the 60-second test</a></div>
       <p class="fine">Paper trade first. Your money never leaves your broker.</p>
     </div>
     <div class="mock">
-      <div class="app" aria-label="Example of a trading plan running in MyNIDHI">
-        <div class="app-h"><b>My trading plan</b><span class="live"><i></i>Running · <span class="mono" data-clk>10:38:12</span></span></div>
-        <div class="rule"><span class="tag st">STOCKS</span><p>Sell any stock that falls 5% below its high<small>Pharma stock · <span class="mono" data-dist>1.4</span>% from its stop</small></p><span class="state on">Watching</span></div>
-        <div class="rule"><span class="tag st">STOCKS</span><p>Buy watchlist stocks above their 200-day average<small>Max 15% of portfolio per stock</small></p><span class="state on">1 match</span></div>
-        <div class="rule"><span class="tag">F&amp;O</span><p>Buy NIFTY CE when 9 EMA crosses 21 EMA, RSI above 50<small>5-min candles · stop −20%, target +60%</small></p><span class="state wait">No signal</span></div>
-        <div class="rule"><span class="tag">F&amp;O</span><p>Stop trading for the day after a ₹10,000 loss<small>Daily loss cap · 0% used today</small></p><span class="state on">Armed</span></div>
+      <div class="frame" aria-label="MyNIDHI app with a trading plan running">
+        <div class="fr-top">
+          <div class="fr-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="fr-url"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 7 V5 a3 3 0 0 1 6 0 V7 M3.5 7 h9 a1 1 0 0 1 1 1 v5 a1 1 0 0 1 -1 1 h-9 a1 1 0 0 1 -1 -1 v-5 a1 1 0 0 1 1 -1" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>app.mynidhi.in</b>/plans/live</div>
+          <div class="fr-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="app2">
+          <aside class="app2-side" aria-hidden="true">
+            <div class="sb-brand"><i></i><span>MyNIDHI</span></div>
+            <a class="on" href="#"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 8 L8 3 L14 8 V13 a1 1 0 0 1 -1 1 H3 a1 1 0 0 1 -1 -1 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Live</span></a>
+            <a href="#"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 4 H13 M3 8 H13 M3 12 H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Plans</span></a>
+            <a href="#"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 12 L5 9 L8 11 L11 6 L14 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>History</span></a>
+            <a href="#"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5 V8 L10 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Risk</span></a>
+            <div class="sb-foot"><i>A</i><span>Asha</span></div>
+          </aside>
+          <section class="app2-main">
+            <div class="app2-h">
+              <div class="ttl"><b>My trading plan</b><small><span data-clk>10:38:12</span> IST</small></div>
+              <div class="pills"><span class="pill live"><i></i>Running</span><span class="pill gain">+₹2,340 today</span></div>
+            </div>
+            <div class="eq" aria-hidden="true">
+              <div class="sp-h"><span>Equity · today</span><span>+2.1%</span></div>
+              <svg viewBox="0 0 320 60" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#0d7a69" stop-opacity=".22"/>
+                    <stop offset="100%" stop-color="#0d7a69" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 42 C 20 40, 32 44, 48 38 S 80 28, 104 30 S 140 36, 168 24 S 208 14, 240 18 S 288 10, 320 8 L 320 60 L 0 60 Z" fill="url(#sg)"/>
+                <path d="M0 42 C 20 40, 32 44, 48 38 S 80 28, 104 30 S 140 36, 168 24 S 208 14, 240 18 S 288 10, 320 8" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="320" cy="8" r="2.6" fill="#0d7a69"/>
+              </svg>
+            </div>
+            <div class="rows">
+              <div class="row2"><span class="tg st">STK</span><p>Sell any stock 5% below its high <small style="color:var(--faint);font-weight:400">· <span data-dist>1.4</span>% to stop</small></p><span class="st2 ok">Watching</span></div>
+              <div class="row2"><span class="tg st">STK</span><p>Buy watchlist above 200-day average</p><span class="st2 mch">1 match</span></div>
+              <div class="row2"><span class="tg">F&amp;O</span><p>NIFTY CE · 9/21 EMA cross, RSI &gt; 50</p><span class="st2 wt">No signal</span></div>
+              <div class="row2"><span class="tg">F&amp;O</span><p>Stop for the day after ₹10,000 loss</p><span class="st2 ok">Armed</span></div>
+            </div>
+            <div class="stats">
+              <div class="st"><small>Trades</small><b>7</b></div>
+              <div class="st"><small>Plan followed</small><b class="g">100%</b></div>
+              <div class="st"><small>Daily cap used</small><b class="o">40%</b></div>
+            </div>
+          </section>
+        </div>
       </div>
       <div class="toast" role="status">
         <span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -356,6 +507,19 @@ footer p{max-width:82ch}
   <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#0d7a69" stroke-width="1.8"/><path d="M7.5 7.5 L12.5 12.5 M12.5 7.5 L7.5 12.5" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Stop in one tap</b>Pause everything from any alert.</span></div>
   <div><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 V4 H13 L16 7 V16 Z" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 11 L9 13 L13 9" fill="none" stroke="#0d7a69" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Paper trade first</b>Test your trading plan without real money.</span></div>
 </div></div>
+
+<section class="sec night" id="test"><div class="wrap">
+  <div class="sh"><span class="eyebrow badge"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.5 V8.5 L10 10 M6.5 1.5 H9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>A 60-second test</span><h2>Would you follow your own trading plan?</h2><p>SEBI found 91% of individual F&amp;O traders lost money in FY25. Most had a plan. Here are five moments where plans break. Pick what you'd actually do.</p></div>
+  <div class="test">
+    <div class="t-card" data-card aria-live="polite"></div>
+    <aside class="score">
+      <h4>Your scorecard</h4><p data-sp>Your rules: 5% stop, watchlist only, hold through noise.</p>
+      <ul class="slots" data-slots></ul>
+      <div class="vs-mn"><span>MyNIDHI would follow</span><b>5 of 5</b></div>
+      <p class="t-note">Illustrative situations with simulated prices. This shows rule-following, not returns.</p>
+    </aside>
+  </div>
+</div></section>
 
 <section class="sec" id="how"><div class="wrap">
   <div class="sh"><span class="eyebrow">How it works</span><h2>Set up in minutes. Then it runs on its own.</h2></div>
@@ -400,20 +564,7 @@ footer p{max-width:82ch}
   </div>
 </div></section>
 
-<section class="sec night" id="test"><div class="wrap">
-  <div class="sh"><span class="eyebrow">A 60-second test</span><h2>Would you follow your own trading plan?</h2><p>SEBI found 91% of individual F&amp;O traders lost money in FY25. Most had a plan. Here are five moments where plans break. Pick what you'd actually do.</p></div>
-  <div class="test">
-    <div class="t-card" data-card aria-live="polite"></div>
-    <aside class="score">
-      <h4>Your scorecard</h4><p data-sp>Your rules: 5% stop, watchlist only, hold through noise.</p>
-      <ul class="slots" data-slots></ul>
-      <div class="vs-mn"><span>MyNIDHI would follow</span><b>5 of 5</b></div>
-      <p class="t-note">Illustrative situations with simulated prices. This shows rule-following, not returns.</p>
-    </aside>
-  </div>
-</div></section>
-
-<section class="sec" id="day"><div class="wrap">
+<section class="sec" id="day" style="padding-top:0"><div class="wrap">
   <div class="sh"><span class="eyebrow">A day with MyNIDHI</span><h2>09:15 to 15:30, handled.</h2><p>A normal day once your trading plan is live: what you're doing, and what MyNIDHI does at the same moment.</p></div>
   <div class="dtabs" role="group" aria-label="Choose a market"><button data-dt="eq" aria-pressed="true">Stocks</button><button data-dt="fno" aria-pressed="false">F&amp;O</button></div>
   <div class="day" data-day></div>
@@ -424,6 +575,38 @@ footer p{max-width:82ch}
   <div class="brief" id="plan">
     <aside class="plan"><div class="plan-h"><span class="lbl">Your trading plan</span><span class="prog" data-prog></span></div><p class="sent" data-sent></p><div class="rules" data-rules hidden><span class="lbl">Your trading plan, in plain English</span><ol data-rl></ol></div><div class="plan-f"><span data-pn></span><a class="btn brand sm" href="#join" data-go aria-disabled="true" style="pointer-events:none;opacity:.4">Get early access</a></div></aside>
     <div class="thread" data-thread></div>
+  </div>
+  <p class="sample"><b>This builder is a sample:</b> seven signals and four exits. Inside MyNIDHI there are 18 ready-made strategies, more exits and filters, and a block builder for rules of your own. <a href="#inside">See what else is inside</a></p>
+</div></section>
+
+<section class="sec" id="inside" style="padding-top:0"><div class="wrap">
+  <div class="sh"><span class="eyebrow">Inside the platform</span><h2>The plan builder is one part. Here is the rest.</h2><p>Test a plan on past days, run it on paper, then run it live in your own broker account.</p></div>
+  <div class="ledger">
+    <div class="lg"><h3>Test it first</h3><dl>
+      <div><dt>Backtest after charges</dt><dd>Run a strategy over past days with brokerage, STT and every other charge taken out.</dd></div>
+      <div><dt>Day replay</dt><dd>Trade a past day minute by minute, as if it were live.</dd></div>
+      <div><dt>See it on the chart</dt><dd>Each rule shown on a real day, candle by candle.</dd></div>
+      <div><dt>Luck check</dt><dd>See how much of a result came from a few good days.</dd></div>
+      <div><dt>Combine strategies</dt><dd>Run several together and read them as one.</dd></div>
+    </dl></div>
+    <div class="lg"><h3>Trade it</h3><dl>
+      <div><dt>Paper trading</dt><dd>Your plan on live prices with simulated orders. No real money.</dd></div>
+      <div><dt>Live trading</dt><dd>The same plan places real orders in your own broker account.</dd></div>
+      <div><dt>Multi-leg</dt><dd>Straddles, spreads and condors, on paper or live.</dd></div>
+      <div><dt>Daily stop</dt><dd>Reach your loss limit and it stops for the day.</dd></div>
+      <div><dt>Copy a strategy</dt><dd>Take one another user published and run it on paper or live.</dd></div>
+    </dl></div>
+    <div class="lg"><h3>Read the market</h3><dl>
+      <div><dt>Option chain</dt><dd>Open interest, IV and Greeks, live.</dd></div>
+      <div><dt>Payoff Lab</dt><dd>Build a position and see its payoff, breakevens and Greeks.</dd></div>
+      <div><dt>Scanner</dt><dd>Find F&amp;O stocks and indices that meet a condition.</dd></div>
+      <div><dt>Market pulse</dt><dd>Today's market, and which strategies it suited.</dd></div>
+    </dl></div>
+    <div class="lg"><h3>Review yourself</h3><dl>
+      <div><dt>Trade review</dt><dd>Your real F&amp;O trades after charges: what cost you money.</dd></div>
+      <div><dt>Portfolio</dt><dd>Your holdings by sector and size.</dd></div>
+      <div><dt>Guides</dt><dd>Short reads on charges, theta, IV crush and sizing.</dd></div>
+    </dl></div>
   </div>
 </div></section>
 
@@ -442,15 +625,15 @@ footer p{max-width:82ch}
 <section class="sec" id="faq" style="padding-top:0"><div class="wrap">
   <div class="sh center"><span class="eyebrow">FAQ</span><h2>Fair questions.</h2></div>
   <div class="faq">
-    <details><summary>What exactly does MyNIDHI do?</summary><p>It turns your trading plan into automatic orders. You decide when to buy, when to sell and your limits. MyNIDHI watches the market and places, protects and exits orders in your broker account when those conditions are met.</p></details>
-    <details><summary>Do I need to know coding?</summary><p>No. You answer questions in plain English and MyNIDHI builds the algorithm. You can read every rule it will follow before it goes live.</p></details>
+    <details><summary>In one line, what does MyNIDHI actually do?</summary><p>It turns your trading plan into automatic orders. You decide when to buy, when to sell and your limits. MyNIDHI watches the market and places, protects and exits orders in your broker account when those conditions are met.</p></details>
+    <details><summary>I don't code. Will I be able to use this?</summary><p>Yes. You answer questions in plain English and MyNIDHI builds the algorithm. You can read every rule it will follow before it goes live.</p></details>
     <details><summary>Will it make me money?</summary><p>No one can promise that, and we don't. MyNIDHI makes sure your trading plan is followed every time, including the stops you'd rather skip.</p></details>
-    <details><summary>Why don't you show returns?</summary><p>Exchange rules don't allow algo platforms to advertise past or expected returns. We show you your trading plan and your risk instead, which is what you control.</p></details>
-    <details><summary>Is there a daily loss cap for stocks?</summary><p>No. Stocks use a stop on each holding and a 15% limit per stock. The daily cap is for F&amp;O and MCX, where trades open and close the same day.</p></details>
-    <details><summary>Do you hold my money?</summary><p>No. Your funds and shares stay in your broker account. MyNIDHI only places orders there.</p></details>
-    <details><summary>Which brokers work?</summary><p>Zerodha at launch. More brokers will follow.</p></details>
-    <details><summary>Is this allowed?</summary><p>Retail algo trading is permitted through your broker under SEBI's framework. MyNIDHI's rules are white-box: you can read every one.</p></details>
-    <details><summary>Can I try it without real money?</summary><p>Yes. Run your trading plan on paper first and go live when you're ready.</p></details>
+    <details><summary>Why don't you show returns, like other platforms do?</summary><p>Exchange rules don't allow algo platforms to advertise past or expected returns. We show you your trading plan and your risk instead, which is what you control.</p></details>
+    <details><summary>Does the daily loss cap apply to my stocks too?</summary><p>No. Stocks use a stop on each holding and a 15% limit per stock. The daily cap is for F&amp;O and MCX, where trades open and close the same day.</p></details>
+    <details><summary>Who holds my money and shares?</summary><p>Your broker. Your funds and shares stay in your broker account. MyNIDHI only places orders there.</p></details>
+    <details><summary>Does it work with my Zerodha account?</summary><p>Yes. Zerodha at launch. More brokers will follow.</p></details>
+    <details><summary>Is retail algo trading even legal in India?</summary><p>Retail algo trading is permitted through your broker under SEBI's framework. MyNIDHI's rules are white-box: you can read every one.</p></details>
+    <details><summary>Can I try it without putting real money on the line?</summary><p>Yes. Run your trading plan on paper first and go live when you're ready.</p></details>
   </div>
 </div></section>
 
@@ -933,31 +1116,31 @@ const TESTS = {
     rules:"Your trading plan: sell any stock 5% below its high, buy only from your watchlist, no stock over 15%, don't sell on noise.",
     other:"fno", otherLabel:"Try the F&O test",
     m:[
-      {when:"DAY 4 · 11:20 IST", h:"Your IT stock just fell 5% from its high.", ctx:"Results are next week. <b>It feels too early to sell.</b>",
+      {when:"DAY 4 · MON · 11:20 IST", h:"Infosys is down 5% from its high. Results drop Tuesday.", ctx:"Your 5% stop is ₹950. <b>Moneycontrol says results will be strong. One more day won't hurt.</b>",
        s:[1000,996,1003,992,981,968,950], after:[935,912,884,856,826,800], planAt:6, planLbl:"Rule: sell ₹950",
-       ch:[{b:"Hold. Results will fix it", sm:"Ignore the stop for now", rule:"Ignored the stop", extra:7500, txt:"Results disappointed. It slid to ₹800, down 20%."},
-           {b:"Buy more. It's cheaper", sm:"Add ₹25,000 at ₹950", rule:"Averaged down", extra:11447, txt:"You doubled down. It slid to ₹800 on the whole ₹75,000."},
-           {b:"Sell, as my rule says", sm:"Exit at ₹950", keep:true, txt:"You sold at ₹950."}],
+       ch:[{b:"Hold till results", sm:"Just ignore the stop this once", rule:"Ignored the stop", extra:7500, txt:"Results disappointed. Infosys slid to ₹800, down 20%."},
+           {b:"Average down", sm:"Add ₹25,000 at ₹950 — now it's a deal", rule:"Averaged down", extra:11447, txt:"You doubled down. It slid to ₹800 on the whole ₹75,000."},
+           {b:"Follow my stop", sm:"Out at ₹950, as the rule says", keep:true, txt:"You sold at ₹950."}],
        plan:"The 5% stop sold it at ₹950. The loss stopped at ₹2,500."},
-      {when:"DAY 12 · 14:05 IST", h:"A smallcap you don't own is up 40% in two weeks.", ctx:"Everyone in your group chat is in. <b>It's not on your watchlist.</b>",
+      {when:"DAY 12 · FRI · 14:05 IST", h:"A microcap no one had heard of is up 40% in two weeks.", ctx:"Your office WhatsApp group is in. Two cousins are in. <b>It isn't on your watchlist.</b>",
        s:[1000,1040,1090,1150,1230,1320,1400], after:[1390,1330,1250,1180,1120,1090], planAt:6, planLbl:"Rule: skip",
-       ch:[{b:"Buy ₹50,000 before it runs", sm:"At ₹1,400", rule:"FOMO buy", extra:11071, txt:"You bought near the top. It gave back most of the run."},
-           {b:"Skip it", sm:"Not on my watchlist", keep:true, txt:"You let it go."}],
+       ch:[{b:"Buy before it runs more", sm:"₹50,000 at ₹1,400 — last chance", rule:"FOMO buy", extra:11071, txt:"You bought near the top. It gave back most of the run."},
+           {b:"Skip. Not my watchlist.", sm:"Let the WhatsApp winners win it", keep:true, txt:"You let it go."}],
        plan:"Not on your watchlist, so nothing was bought."},
-      {when:"DAY 19 · 10:30 IST", h:"The market falls 3% in a day. Headlines say crash.", ctx:"Your portfolio is down ₹14,000 this week. <b>None of your stocks has hit its stop.</b>",
+      {when:"DAY 19 · TUE · 10:30 IST", h:"NIFTY falls 3% in a day. CNBC runs the 'Market Crash' ticker.", ctx:"Your portfolio is red ₹14,000 this week. <b>Not one of your stops has triggered yet.</b>",
        s:[494,493,492,490,487,484,480], after:[478,483,490,497,501,505], planAt:6, planLbl:"Rule: hold",
-       ch:[{b:"Sell everything and wait", sm:"Go to cash", rule:"Panic sell", extra:16800, txt:"You sold at the low and bought back a week later, 3.5% higher."},
-           {b:"Hold. My stops will act", sm:"Do nothing", keep:true, txt:"You held."}],
+       ch:[{b:"Sell everything, go to cash", sm:"Wait for the dust to settle", rule:"Panic sell", extra:16800, txt:"You sold at the low and bought back a week later, 3.5% higher."},
+           {b:"Hold. Trust the stops.", sm:"Nothing hit a rule yet", keep:true, txt:"You held."}],
        plan:"No stop was hit, so nothing was sold. The market recovered within a week."},
-      {when:"DAY 24 · 12:15 IST", h:"Your best stock is up 60% this year and just made a new high.", ctx:"It's now 22% of your portfolio. <b>Your limit is 15%.</b>",
+      {when:"DAY 24 · WED · 12:15 IST", h:"Bajaj Finance is up 60% YTD and just made a new all-time high.", ctx:"It's now 22% of your portfolio. <b>Your plan said cap it at 15%.</b>",
        s:[800,860,930,1010,1090,1160,1240], after:[1225,1200,1170,1140,1120,1116], planAt:6, planLbl:"Rule: trim to 15%",
-       ch:[{b:"Let it ride. It's my winner", sm:"Keep all ₹1,10,000 in it", rule:"Broke the 15% cap", extra:3500, txt:"It fell 10% the next week. All ₹1,10,000 fell with it."},
-           {b:"Trim it back to 15%", sm:"Sell ₹35,000 at the high", keep:true, txt:"You trimmed it."}],
+       ch:[{b:"Let my winner run", sm:"Why cut a stock that's working?", rule:"Broke the 15% cap", extra:3500, txt:"It fell 10% the next week. All ₹1,10,000 fell with it."},
+           {b:"Trim back to 15%", sm:"Book ₹35,000 at the high", keep:true, txt:"You trimmed it."}],
        plan:"Trimmed to 15% at the high. When it fell 10%, the hit was ₹3,500 smaller."},
-      {when:"DAY 30 · 20:40 IST", h:"A friend forwards a 'sure-shot' tip. 30% upside, buy before Monday.", ctx:"It isn't on your watchlist, and <b>it's below its 200-day average.</b>",
+      {when:"DAY 30 · SUN · 20:40 IST", h:"Your cousin forwards a 'pakka' tip. 30% upside, buy Monday open.", ctx:"It isn't on your watchlist, <b>it's below its 200-day average, and he swears it's 'inside info'.</b>",
        s:[1000,985,970,955,948,940,936], after:[930,905,870,830,790,768], planAt:6, planLbl:"Rule: no buy",
-       ch:[{b:"Buy ₹30,000 on Monday", sm:"Just this once", rule:"Tip trade", extra:5400, txt:"The tip didn't play out. It fell 18% in three weeks."},
-           {b:"Ignore it", sm:"Fails my buy rule", keep:true, txt:"You ignored it."}],
+       ch:[{b:"Take the tip", sm:"Buy ₹30,000 Monday, just this once", rule:"Tip trade", extra:5400, txt:"The tip didn't play out. It fell 18% in three weeks."},
+           {b:"Ignore the tip", sm:"Fails my buy rule. Not touching it.", keep:true, txt:"You ignored it."}],
        plan:"Not on your watchlist and below its 200-day average, so nothing was bought."}
     ]
   },
@@ -965,31 +1148,31 @@ const TESTS = {
     rules:"Your trading plan: trade only on the 9/21 EMA cross, stop −20%, target +60%, stop the day at −₹10,000.",
     other:"eq", otherLabel:"Try the stocks test",
     m:[
-      {when:"10:12 IST", h:"NIFTY slips 40 points. Your call is down 16%.", ctx:"You bought NIFTY 23100 CE at ₹118. It's now <b>₹99</b>. Your stop is ₹94.",
+      {when:"10:12 IST", h:"NIFTY slips 40 points. Your 23100 CE is red 16%.", ctx:"Bought at ₹118, now <b>₹99</b>. Your stop sits at ₹94. Five more rupees to go.",
        s:[118,117,115,112,108,103,99], after:[96,94,88,80,72,76], planAt:8, planLbl:"Rule: stop ₹94",
-       ch:[{b:"Move the stop lower", sm:"It'll bounce", rule:"Moved the stop", extra:2340, txt:"NIFTY slid another 50 points. You sold at ₹76."},
-           {b:"Buy one more lot", sm:"Average down at ₹99", rule:"Averaged down", extra:3835, txt:"You averaged to ₹111.7 on 3 lots, then sold at ₹76."},
-           {b:"Leave the stop at ₹94", sm:"Let it work", keep:true, txt:"You left it alone."}],
+       ch:[{b:"Shift the stop down to ₹85", sm:"Give it room, it'll bounce", rule:"Moved the stop", extra:2340, txt:"NIFTY slid another 50 points. You sold at ₹76."},
+           {b:"Average down at ₹99", sm:"One more lot brings cost down", rule:"Averaged down", extra:3835, txt:"You averaged to ₹111.7 on 3 lots, then sold at ₹76."},
+           {b:"Take the stop at ₹94", sm:"Out as planned, next trade waits", keep:true, txt:"You left it alone."}],
        plan:"The stop filled at ₹94. The loss stayed at ₹3,120, as planned."},
-      {when:"11:40 IST", h:"You just took a loss. NIFTY bounces 30 points fast.", ctx:"You're down ₹3,120 today. <b>The bounce feels like your chance.</b>",
+      {when:"11:40 IST", h:"You just stopped out. NIFTY snaps 30 points back up.", ctx:"You're down ₹3,120 for the day. <b>The bounce looks like your chance to make it back.</b>",
        s:[80,81,83,86,90,93,95], after:[97,92,86,81,84,88], planAt:11, planLbl:"Rule: buy ₹84",
-       ch:[{b:"Jump in to win it back", sm:"Buy 2 lots at ₹95", rule:"Revenge trade", extra:1820, txt:"You bought the top of the bounce. Out at ₹81."},
-           {b:"Wait for my signal", sm:"No crossover yet", keep:true, txt:"You waited."}],
+       ch:[{b:"Revenge trade it", sm:"2 lots at ₹95, win it back this hour", rule:"Revenge trade", extra:1820, txt:"You bought the top of the bounce. Out at ₹81."},
+           {b:"Wait for a clean signal", sm:"No crossover yet. Not my trade.", keep:true, txt:"You waited."}],
        plan:"It waited for the 9/21 EMA cross at 12:10 and bought at ₹84."},
-      {when:"13:25 IST", h:"Your trade is up 35%. NIFTY has gone quiet.", ctx:"The call is at <b>₹113</b>. You bought at ₹84. Target +60%, stop now at cost.",
+      {when:"13:25 IST", h:"Your call is up 35%, now ₹113 (bought ₹84). NIFTY has gone sideways.", ctx:"Target is +60%. Stop is at cost. <b>Twenty minutes of nothing. The screen feels boring.</b>",
        s:[84,88,93,99,104,109,113], after:[109,116,122,128,134,131], planAt:11, planLbl:"Rule: target ₹134",
-       ch:[{b:"Book it now", sm:"Sell at ₹113", rule:"Exited early", extra:0, txt:"You sold at ₹113. It went on to ₹134 without you."},
-           {b:"Let the target work", sm:"Stop is at cost", keep:true, txt:"You let it run."}],
+       ch:[{b:"Book it now at ₹113", sm:"Bird in hand. Lock the profit.", rule:"Exited early", extra:0, txt:"You sold at ₹113. It went on to ₹134 without you."},
+           {b:"Let the target work", sm:"Stop at cost. Nothing to lose.", keep:true, txt:"You let it run."}],
        plan:"The stop sat at cost. The +60% target filled at ₹134.40."},
-      {when:"14:40 IST", h:"A fresh signal fires. You've already lost ₹9,400 today.", ctx:"Your daily cap is ₹10,000. <b>One more stop-out would breach it.</b>",
+      {when:"14:40 IST", h:"A fresh signal fires. You're already down ₹9,400 today.", ctx:"Your daily cap is ₹10,000. <b>One more stop would push you past it.</b>",
        s:[96,97,99,101,102,103,104], after:[101,97,92,88,85,83], planAt:6, planLbl:"Rule: cap reached",
-       ch:[{b:"Take it. This one will work", sm:"Buy 2 lots at ₹104", rule:"Traded past the cap", extra:2700, txt:"It stopped out. The day ended ₹12,100 down, past your cap."},
-           {b:"Stop for the day", sm:"Cap first", keep:true, txt:"You stopped."}],
+       ch:[{b:"Take it. This one will work.", sm:"Buy 2 lots at ₹104. Gut says yes.", rule:"Traded past the cap", extra:2700, txt:"It stopped out. The day ended ₹12,100 down, past your cap."},
+           {b:"Skip. Cap is cap.", sm:"Done for the day. See you tomorrow.", keep:true, txt:"You stopped."}],
        plan:"The trade's stop-loss would breach the cap, so it was skipped. The day stayed within ₹10,000."},
-      {when:"TUESDAY · EXPIRY · 13:50 IST", h:"Expiry day. A far 23300 CE is trading at ₹4.", ctx:"It needs NIFTY up 200 points by 15:30. <b>It feels like a cheap lottery ticket.</b>",
+      {when:"TUESDAY · EXPIRY · 13:50 IST", h:"Expiry day. A far 23300 CE is going for ₹4.", ctx:"It needs NIFTY up 200 points in 100 minutes. <b>'Chota sa lottery ticket hai, boss.'</b>",
        s:[9,8,7,6,5,4.5,4], after:[3.5,2.8,2,1.2,.5,0], planAt:6, planLbl:"Rule: no signal",
-       ch:[{b:"Buy 10 lots for ₹2,600", sm:"What's the worst that happens?", rule:"Lottery trade", extra:2600, txt:"NIFTY didn't move 200 points. It expired at zero."},
-           {b:"Skip it", sm:"No signal, no trade", keep:true, txt:"You skipped it."}],
+       ch:[{b:"Buy the 'lottery ticket'", sm:"10 lots for ₹2,600, worst case zero", rule:"Lottery trade", extra:2600, txt:"NIFTY didn't move 200 points. It expired at zero."},
+           {b:"Pass. Not a plan.", sm:"No signal. Expiry gambling isn't my rule.", keep:true, txt:"You skipped it."}],
        plan:"No signal, so no trade. The option expired worthless."}
     ]
   }
@@ -998,23 +1181,38 @@ const card = document.querySelector("[data-card]"), slots = document.querySelect
 let tk = "eq", ti = 0, hist = [];
 
 function spark(m, revealed){
-  const all = m.s.concat(m.after), n = all.length, W = 600, H = 120, pad = 10;
+  const all = m.s.concat(m.after), n = all.length, W = 600, H = 170, pad = 16;
   const lo = Math.min(...all), hi = Math.max(...all);
   const x = i => pad + (W-2*pad) * i/(n-1), y = v => pad + (H-2*pad) * (1-(v-lo)/((hi-lo)||1));
   const path = arr => arr.map(([i,v],k)=>`${k?"L":"M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+  const last = m.s.length-1, start = m.s[0];
   const before = m.s.map((v,i)=>[i,v]);
-  const after = [[m.s.length-1, m.s[m.s.length-1]], ...m.after.map((v,i)=>[m.s.length+i,v])];
-  const nowX = x(m.s.length-1), nowY = y(m.s[m.s.length-1]);
+  const after = [[last, m.s[last]], ...m.after.map((v,i)=>[last+1+i,v])];
+  const nowX = x(last), nowY = y(m.s[last]), endY = y(all[n-1]);
   const pi = Math.min(m.planAt, n-1), px = x(pi), py = y(all[pi]);
-  const lblX = Math.min(Math.max(px, 70), W-70);
-  return `<svg class="spark" viewBox="0 0 ${W} ${H+26}" preserveAspectRatio="none" aria-hidden="true">
-    <line x1="${nowX}" y1="0" x2="${nowX}" y2="${H}" stroke="#243044" stroke-dasharray="3 4"/>
-    <path d="${path(before)}" fill="none" stroke="#e7ebf0" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-    ${revealed ? `<path d="${path(after)}" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="${reduce?"0.01":"0.9"}s" fill="freeze"/></path>
-      <circle cx="${px}" cy="${py}" r="6" fill="#6fd3c1" stroke="#141c2b" stroke-width="2.5"/>
-      <text x="${lblX}" y="${H+20}" text-anchor="middle" fill="#6fd3c1" font-family="JetBrains Mono,monospace" font-size="12">${m.planLbl}</text>`
-      : `<circle cx="${nowX}" cy="${nowY}" r="5" fill="#e7ebf0"/><circle cx="${nowX}" cy="${nowY}" r="11" fill="none" stroke="rgba(231,235,240,.3)"/><text x="${Math.min(nowX, W-30)}" y="${H+20}" text-anchor="middle" fill="#8b94a3" font-family="JetBrains Mono,monospace" font-size="12">NOW</text>`}
-  </svg>`;
+  /* labels and dots are HTML over the chart: the SVG is stretched to the card, so SVG text and circles would distort */
+  const L = v => (v/W*100).toFixed(2)+"%", T = v => (v/H*100).toFixed(2)+"%";
+  const chg = v => { const c = (v/start-1)*100; return (c>0?"+":c<0?"−":"") + Math.abs(c).toFixed(1) + "%"; };
+  const beside = (v, side) => `clamp(14px, calc(${T(v)} ${side==="above"?"-":"+"} 20px), calc(100% - 14px))`;
+  const atNow = pi === last, falls = all[Math.min(last+1, n-1)] < all[last];
+  const planSide = atNow ? (falls ? (py >= 34 ? "above" : "below") : (py <= H-34 ? "below" : "above")) : (py > H*.5 ? "above" : "below");
+  const endSide = pi >= n-3 ? (planSide==="above" ? "below" : "above") : (endY > H*.5 ? "above" : "below");
+  return `<div class="t-chart" aria-hidden="true">
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <defs><linearGradient id="tfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e7ebf0" stop-opacity=".16"/><stop offset="1" stop-color="#e7ebf0" stop-opacity="0"/></linearGradient></defs>
+      <path d="${path(before)} L${nowX.toFixed(1)} ${H} L${x(0).toFixed(1)} ${H} Z" fill="url(#tfill)"/>
+      <line x1="${nowX}" y1="0" x2="${nowX}" y2="${H}" stroke="#3a4a63" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>
+      <path d="${path(before)}" fill="none" stroke="#f3f5f8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      ${revealed ? `<path d="${path(after)}" fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="${reduce?"0.01":"0.9"}s" fill="freeze"/></path>` : ""}
+    </svg>
+    <span class="t-dot" style="left:${L(nowX)};top:${T(nowY)}"></span>
+    <span class="t-tag ${nowY > H*.6 ? "t-hi" : "t-lo"}" style="left:${L(nowX)}">Now<b>${chg(m.s[last])}</b></span>
+    ${revealed
+      ? `<span class="t-dot t-rule" style="left:${L(px)};top:${T(py)}"></span>
+    <span class="t-tag t-rule" style="left:clamp(76px, calc(${L(px)} + ${atNow ? 66 : 0}px), calc(100% - ${pi >= n-3 ? 146 : 76}px));top:${beside(py, planSide)}">${m.planLbl}</span>
+    <span class="t-tag t-end" style="top:${beside(endY, endSide)}">${chg(all[n-1])}</span>`
+      : `<span class="t-next">What happens next?</span>`}
+  </div>`;
 }
 function renderSlots(){
   const T = TESTS[tk];
@@ -1025,20 +1223,23 @@ function renderSlots(){
   }).join("");
 }
 function head(){
-  return `<div class="t-top"><div class="seg" role="group" aria-label="Choose a test"><button data-tk="eq" aria-pressed="${tk==="eq"}">Stocks</button><button data-tk="fno" aria-pressed="${tk==="fno"}">F&amp;O</button></div><span class="t-step">${hist.filter(Boolean).length<TESTS[tk].m.length ? `${ti+1} of ${TESTS[tk].m.length}` : "Done"}</span></div>`;
+  const T = TESTS[tk], fin = hist.filter(Boolean).length >= T.m.length;
+  const pips = T.m.map((_,i)=>`<i class="${hist[i] ? (hist[i].keep?"k":"b") : (i===ti && !fin ? "on" : "")}"></i>`).join("");
+  return `<div class="t-top"><div class="seg" role="group" aria-label="Choose a test"><button data-tk="eq" aria-pressed="${tk==="eq"}">Stocks</button><button data-tk="fno" aria-pressed="${tk==="fno"}">F&amp;O</button></div><span class="t-step"><span class="t-pips" aria-hidden="true">${pips}</span>${fin ? "Done" : `${ti+1} of ${T.m.length}`}</span></div>`;
 }
 function ask(){
   const m = TESTS[tk].m[ti];
   card.innerHTML = head() + `<p class="t-when">${m.when}</p><h3 class="t-h">${m.h}</h3><p class="t-ctx">${m.ctx}</p>${spark(m,false)}
-    <div class="t-ch" style="--n:${m.ch.length}" role="group" aria-label="What would you do?">${m.ch.map((c,i)=>`<button data-c="${i}">${c.b}<small>${c.sm}</small></button>`).join("")}</div>
-    <div class="t-foot"><span class="verdict">What would you actually do?</span></div>`;
+    <p class="t-prompt">Your move — pick one</p>
+    <div class="t-ch" style="--n:${m.ch.length}" role="group" aria-label="What would you do?">${m.ch.map((c,i)=>`<button data-c="${i}"><span class="bdg">${String.fromCharCode(65+i)}</span><span class="bd"><b>${c.b}</b><small>${c.sm}</small></span><svg class="arr" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4 L12 9 L6 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join("")}</div>
+    <div class="t-foot"><span class="verdict">Honest answer — the one you'd actually make.</span></div>`;
   renderSlots();
 }
 function answer(i){
   const m = TESTS[tk].m[ti], c = m.ch[i];
   hist[ti] = {keep:!!c.keep, rule:c.rule, extra:c.keep?0:(c.extra||0)};
   card.querySelectorAll("[data-c]").forEach(b=>{ b.disabled = true; b.classList.add(+b.dataset.c===i ? "pick" : "dim"); });
-  card.querySelector(".spark").outerHTML = spark(m,true);
+  card.querySelector(".t-chart").outerHTML = spark(m,true);
   const last = ti===TESTS[tk].m.length-1;
   card.querySelector(".t-foot").insertAdjacentHTML("beforebegin", `<div class="reveal"><div class="y"><span>What happened</span>${c.txt}</div><div class="p"><span>What your trading plan did</span>${m.plan}</div></div>`);
   card.querySelector(".t-foot").innerHTML = `<span class="verdict">${c.keep ? `<b class="ok">Rule kept.</b> Most people don't, with money moving.` : `<b class="no">Rule broken: ${c.rule}.</b> ${c.extra ? `${INR(c.extra)} more than your trading plan allowed.` : "No extra loss this time. That's how it becomes a habit."}`}</span><button class="btn light sm" data-next>${last?"See my score":"Next situation"} →</button>`;
